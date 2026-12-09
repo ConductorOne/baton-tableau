@@ -99,7 +99,7 @@ func (c *Connector) Metadata(ctx context.Context) (*v2.ConnectorMetadata, error)
 				"siteRole": {
 					DisplayName: "Site Role",
 					Required:    true,
-					Description: `The role to assign to the user on the site. Valid values:
+				Description: `The role to assign to the user on the site. Valid values:
 				Creator, Explorer, ExplorerCanPublish, SiteAdministratorExplorer, SiteAdministratorCreator, Viewer, or Unlicensed.
 				See: https://help.tableau.com/current/api/rest_api/en-us/REST/rest_api_concepts_new_site_roles.htm`,
 					Field: &v2.ConnectorAccountCreationSchema_Field_StringField{
