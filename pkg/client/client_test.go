@@ -114,7 +114,13 @@ func TestNew_KeepsAuthenticatedUserID(t *testing.T) {
 	}))
 	t.Cleanup(srv.Close)
 
-	c, err := New(context.Background(), Config{ServerPath: "unused", SiteID: testSiteId, APIVersion: "3.19", BaseURLOverride: srv.URL, PersonalAccessToken: &PersonalAccessToken{Name: "token-name", Secret: "token-secret"}})
+	c, err := New(context.Background(), Config{
+		ServerPath:          "unused",
+		SiteID:              testSiteId,
+		APIVersion:          "3.19",
+		BaseURLOverride:     srv.URL,
+		PersonalAccessToken: &PersonalAccessToken{Name: "token-name", Secret: "token-secret"},
+	})
 	require.NoError(t, err)
 	require.Equal(t, "me", c.AuthenticatedUserID())
 }
