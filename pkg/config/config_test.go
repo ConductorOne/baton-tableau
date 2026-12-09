@@ -7,8 +7,6 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-// base returns a configuration with everything but credentials filled in, so
-// each case below varies only the thing under test.
 func base() *Tableau {
 	return &Tableau{
 		ServerPath: "https://prod-uk-a.online.tableau.com",
@@ -17,47 +15,57 @@ func base() *Tableau {
 	}
 }
 
-// TestConfigConstraints pins the credential rules. The personal access token
-// case is the backward-compatibility guard: existing deployments supply only
-// those two fields and must keep validating after connected apps were added.
-func TestConfigConstraints(t *testing.T) {
+func withPersonalAccessToken(c *Tableau) {
+	c.AccessTokenName = "conductor1"
+	c.AccessTokenSecret = "secret"
+}
+
+func withConnectedApp(c *Tableau) {
+	c.ConnectedAppClientId = "client-id"
+	c.ConnectedAppSecretId = "secret-id"
+	c.ConnectedAppSecretValue = "secret-value"
+	c.ConnectedAppUsername = "svc.tableau@example.com"
+}
+
+func TestConfigAuthGroups(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
 		name    string
+		group   string
 		mutate  func(*Tableau)
 		wantErr string
 	}{
 		{
-			name: "personal access token alone is accepted",
-			mutate: func(c *Tableau) {
-				c.AccessTokenName = "conductor1"
-				c.AccessTokenSecret = "secret"
-			},
+			name:   "personal access token is accepted when no group is selected",
+			mutate: withPersonalAccessToken,
 		},
 		{
-			name: "connected app alone is accepted",
-			mutate: func(c *Tableau) {
-				c.ConnectedAppClientId = "client-id"
-				c.ConnectedAppSecretId = "secret-id"
-				c.ConnectedAppSecretValue = "secret-value"
-				c.ConnectedAppUsername = "svc.tableau@example.com"
-			},
+			name:   "personal access token is accepted in its group",
+			group:  PersonalAccessTokenGroup,
+			mutate: withPersonalAccessToken,
 		},
 		{
-			name:    "no credentials at all is rejected",
+			name:   "connected app is accepted in its group",
+			group:  ConnectedAppGroup,
+			mutate: withConnectedApp,
+		},
+		{
+			name:    "no credentials is rejected when no group is selected",
 			mutate:  func(c *Tableau) {},
 			wantErr: "access-token-name",
 		},
 		{
-			name: "half a personal access token is rejected",
+			name:  "half a personal access token is rejected",
+			group: PersonalAccessTokenGroup,
 			mutate: func(c *Tableau) {
 				c.AccessTokenName = "conductor1"
 			},
 			wantErr: "access-token-secret",
 		},
 		{
-			name: "half a connected app is rejected",
+			name:  "half a connected app is rejected",
+			group: ConnectedAppGroup,
 			mutate: func(c *Tableau) {
 				c.ConnectedAppClientId = "client-id"
 				c.ConnectedAppSecretId = "secret-id"
@@ -65,39 +73,23 @@ func TestConfigConstraints(t *testing.T) {
 			wantErr: "connected-app-secret-value",
 		},
 		{
-			// The exclusivity rule names only one field per credential set, so
-			// these cases lean on the required-together rules to reject a
-			// partial set alongside a complete one.
-			name: "a stray token secret beside a connected app is rejected",
-			mutate: func(c *Tableau) {
-				c.AccessTokenSecret = "secret"
-				c.ConnectedAppClientId = "client-id"
-				c.ConnectedAppSecretId = "secret-id"
-				c.ConnectedAppSecretValue = "secret-value"
-				c.ConnectedAppUsername = "svc.tableau@example.com"
-			},
+			name:    "connected app credentials are rejected when no group is selected",
+			mutate:  withConnectedApp,
 			wantErr: "access-token-name",
 		},
 		{
-			name: "a stray connected app field beside a token is rejected",
-			mutate: func(c *Tableau) {
-				c.AccessTokenName = "conductor1"
-				c.AccessTokenSecret = "secret"
-				c.ConnectedAppSecretValue = "secret-value"
-			},
+			name:    "personal access token credentials are rejected in the connected app group",
+			group:   ConnectedAppGroup,
+			mutate:  withPersonalAccessToken,
 			wantErr: "connected-app-client-id",
 		},
 		{
-			name: "both credential sets together are rejected",
+			name:  "fields of the other group are ignored",
+			group: ConnectedAppGroup,
 			mutate: func(c *Tableau) {
+				withConnectedApp(c)
 				c.AccessTokenName = "conductor1"
-				c.AccessTokenSecret = "secret"
-				c.ConnectedAppClientId = "client-id"
-				c.ConnectedAppSecretId = "secret-id"
-				c.ConnectedAppSecretValue = "secret-value"
-				c.ConnectedAppUsername = "svc.tableau@example.com"
 			},
-			wantErr: "mutually exclusive",
 		},
 	}
 
@@ -108,7 +100,12 @@ func TestConfigConstraints(t *testing.T) {
 			cfg := base()
 			test.mutate(cfg)
 
-			err := field.Validate(Config, cfg)
+			var opts []field.Option
+			if test.group != "" {
+				opts = append(opts, field.WithAuthMethod(test.group))
+			}
+
+			err := field.Validate(Config, cfg, opts...)
 			if test.wantErr == "" {
 				require.NoError(t, err)
 				return
@@ -119,14 +116,24 @@ func TestConfigConstraints(t *testing.T) {
 	}
 }
 
-// TestConfigConstraintsAreWellFormed catches a silently disabled rule. The SDK
-// returns an Invalid relationship rather than an error when a constraint is
-// built wrongly — for instance if a field named in a mutually exclusive rule
-// is also marked required — and an Invalid rule is never enforced.
-func TestConfigConstraintsAreWellFormed(t *testing.T) {
+func TestConfigGroupsShareConnectionFields(t *testing.T) {
 	t.Parallel()
 
-	for i, constraint := range ConfigurationConstraints {
-		require.NotEqual(t, field.Invalid, constraint.Kind, "constraint %d is invalid and would not be enforced", i)
+	require.Len(t, Config.FieldGroups, 2)
+
+	var defaults int
+	for _, group := range Config.FieldGroups {
+		if group.Default {
+			defaults++
+		}
+
+		names := make(map[string]bool)
+		for _, f := range group.Fields {
+			names[f.FieldName] = true
+		}
+		require.True(t, names[ServerPath.FieldName], "%s must include server-path", group.Name)
+		require.True(t, names[SiteID.FieldName], "%s must include site-id", group.Name)
+		require.True(t, names[APIVersion.FieldName], "%s must include api-version", group.Name)
 	}
+	require.Equal(t, 1, defaults)
 }

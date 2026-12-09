@@ -113,7 +113,7 @@ Carefully copy and save the newly generated token and its name. Tableau treats t
 
 A personal access token belongs to an individual, so the connector follows that person's account lifecycle. Tableau also expires every token: after 1 to 365 days, depending on your site settings, and after 15 days without use. A connected app is a site-level trust instead. Its secret does not expire on its own; you rotate it when you choose to.
 
-Configure either a personal access token or a connected app, not both.
+Configure either a personal access token or a connected app. You choose one when you set up the connector in C1.
 
 <Steps>
 <Step>
@@ -207,10 +207,13 @@ Find the **Settings** area of the page and click **Edit**.
 Enter the site ID and server path into the **Site ID** and **Server path** fields.
 </Step>
 <Step>
-If you are using a personal access token, enter its name into the **Access token name** field and its value into the **Access token secret** field.
+Select the authentication method: **Personal access token** or **Connected app**.
 </Step>
 <Step>
-If you are using a connected app instead, leave the access token fields empty and fill in **Connected app client ID**, **Connected app secret ID**, **Connected app secret value**, and **Connected app username**. The username is the email address of the Tableau user the connector acts as.
+For **Personal access token**, enter its name into the **Access token name** field and its value into the **Access token secret** field.
+</Step>
+<Step>
+For **Connected app**, fill in **Connected app client ID**, **Connected app secret ID**, **Connected app secret value**, and **Connected app username**. The username is the email address of the Tableau user the connector acts as.
 </Step>
 <Step>
 Click **Save**.

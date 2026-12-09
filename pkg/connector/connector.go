@@ -38,12 +38,14 @@ func (c *Connector) Asset(ctx context.Context, asset *v2.AssetRef) (string, io.R
 	return "", nil, nil
 }
 
-func New(ctx context.Context, tc *cfg.Tableau, _ *cli.ConnectorOpts) (connectorbuilder.ConnectorBuilderV2, []connectorbuilder.Opt, error) {
-	if err := field.Validate(cfg.Config, tc); err != nil {
+func New(ctx context.Context, tc *cfg.Tableau, opts *cli.ConnectorOpts) (connectorbuilder.ConnectorBuilderV2, []connectorbuilder.Opt, error) {
+	group := selectedAuthGroup(opts)
+
+	if err := field.Validate(cfg.Config, tc, field.WithAuthMethod(group)); err != nil {
 		return nil, nil, err
 	}
 
-	tableauClient, err := client.New(ctx, clientConfig(tc))
+	tableauClient, err := client.New(ctx, clientConfig(tc, group))
 	if err != nil {
 		return nil, nil, fmt.Errorf("failed to create client: %w", err)
 	}
@@ -51,10 +53,15 @@ func New(ctx context.Context, tc *cfg.Tableau, _ *cli.ConnectorOpts) (connectorb
 	return &Connector{client: tableauClient}, nil, nil
 }
 
-// clientConfig selects the credential the operator configured. The schema
-// constraints guarantee exactly one complete set is present, so presence of
-// the client ID is enough to distinguish them.
-func clientConfig(tc *cfg.Tableau) client.Config {
+func selectedAuthGroup(opts *cli.ConnectorOpts) string {
+	if opts == nil || opts.SelectedAuthMethod == "" {
+		return cfg.PersonalAccessTokenGroup
+	}
+	return opts.SelectedAuthMethod
+}
+
+// clientConfig builds the client credentials for the selected auth group.
+func clientConfig(tc *cfg.Tableau, group string) client.Config {
 	c := client.Config{
 		ServerPath:      tc.ServerPath,
 		SiteID:          tc.SiteId,
@@ -62,7 +69,7 @@ func clientConfig(tc *cfg.Tableau) client.Config {
 		BaseURLOverride: tc.BaseUrl,
 	}
 
-	if tc.ConnectedAppClientId != "" {
+	if group == cfg.ConnectedAppGroup {
 		c.ConnectedApp = &client.ConnectedApp{
 			ClientID:    tc.ConnectedAppClientId,
 			SecretID:    tc.ConnectedAppSecretId,

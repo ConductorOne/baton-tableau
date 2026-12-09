@@ -118,10 +118,11 @@ Tableau Cloud only, October 2023 and later. A connected app is a site-level trus
 
 ## Configuration Flags
 
-Authenticate with **either** a personal access token **or** a connected app, never both. Each set is all-or-nothing; a partial or mixed configuration is rejected before the connector contacts Tableau.
+Authenticate with **either** a personal access token **or** a connected app. Select one with `--auth-method`; only the fields of the selected method are validated, and an incomplete set is rejected before the connector contacts Tableau.
 
 | Flag | Required | Description |
 |------|----------|-------------|
+| `--auth-method` | No | Authentication method: `personal-access-token-group` (default) or `connected-app-group` |
 | `--access-token-name` | With PAT | Name of the Personal Access Token. Tableau treats the name and secret as a pair, so a stale name alongside a fresh secret fails exactly as an expired token does |
 | `--access-token-secret` | With PAT | Secret value of the Personal Access Token |
 | `--connected-app-client-id` | With connected app | Client ID of a direct trust connected app |

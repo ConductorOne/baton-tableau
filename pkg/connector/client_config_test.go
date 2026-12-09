@@ -22,7 +22,7 @@ func TestClientConfig(t *testing.T) {
 			ApiVersion:        "3.27",
 			AccessTokenName:   "conductor1",
 			AccessTokenSecret: "token-secret",
-		})
+		}, cfg.PersonalAccessTokenGroup)
 
 		require.Nil(t, got.ConnectedApp)
 		require.NotNil(t, got.PersonalAccessToken)
@@ -43,7 +43,7 @@ func TestClientConfig(t *testing.T) {
 			ConnectedAppSecretId:    "secret-id",
 			ConnectedAppSecretValue: "secret-value",
 			ConnectedAppUsername:    "svc.tableau@example.com",
-		})
+		}, cfg.ConnectedAppGroup)
 
 		require.Nil(t, got.PersonalAccessToken)
 		require.NotNil(t, got.ConnectedApp)

@@ -4,30 +4,39 @@ import (
 	"github.com/conductorone/baton-sdk/pkg/field"
 )
 
+const (
+	PersonalAccessTokenGroup = "personal-access-token-group"
+	ConnectedAppGroup        = "connected-app-group"
+)
+
 var (
 	AccessTokenName = field.StringField(
 		"access-token-name",
 		field.WithDisplayName("Access Token Name"),
-		field.WithDescription("Access token name used to connect to the Tableau API. Required unless connected app credentials are supplied"),
+		field.WithDescription("Access token name used to connect to the Tableau API"),
+		field.WithRequired(true),
 	)
 
 	AccessTokenSecret = field.StringField(
 		"access-token-secret",
 		field.WithDisplayName("Access Token Secret"),
-		field.WithDescription("Access token secret used to connect to the Tableau API. Required unless connected app credentials are supplied"),
+		field.WithDescription("Access token secret used to connect to the Tableau API"),
 		field.WithIsSecret(true),
+		field.WithRequired(true),
 	)
 
 	ConnectedAppClientID = field.StringField(
 		"connected-app-client-id",
 		field.WithDisplayName("Connected App Client ID"),
-		field.WithDescription("Client ID of a Tableau connected app configured for direct trust. Use instead of a personal access token"),
+		field.WithDescription("Client ID of a Tableau connected app configured for direct trust"),
+		field.WithRequired(true),
 	)
 
 	ConnectedAppSecretID = field.StringField(
 		"connected-app-secret-id",
 		field.WithDisplayName("Connected App Secret ID"),
 		field.WithDescription("Secret ID of the Tableau connected app"),
+		field.WithRequired(true),
 	)
 
 	ConnectedAppSecretValue = field.StringField(
@@ -35,12 +44,14 @@ var (
 		field.WithDisplayName("Connected App Secret Value"),
 		field.WithDescription("Secret value of the Tableau connected app"),
 		field.WithIsSecret(true),
+		field.WithRequired(true),
 	)
 
 	ConnectedAppUsername = field.StringField(
 		"connected-app-username",
 		field.WithDisplayName("Connected App Username"),
 		field.WithDescription("Email address of the Tableau user the connector acts as. Needs the same site administrator rights as a personal access token owner"),
+		field.WithRequired(true),
 	)
 
 	ServerPath = field.StringField(
@@ -83,28 +94,28 @@ var (
 		APIVersion,
 		BaseURL,
 	}
-
-	// Credentials come as one complete set or the other. Naming a single field
-	// from each group in the exclusivity and presence constraints is enough,
-	// because the two RequiredTogether rules force each group to be whole.
-	ConfigurationConstraints = []field.SchemaFieldRelationship{
-		field.FieldsRequiredTogether(AccessTokenName, AccessTokenSecret),
-		field.FieldsRequiredTogether(
-			ConnectedAppClientID,
-			ConnectedAppSecretID,
-			ConnectedAppSecretValue,
-			ConnectedAppUsername,
-		),
-		field.FieldsAtLeastOneUsed(AccessTokenName, ConnectedAppClientID),
-		field.FieldsMutuallyExclusive(AccessTokenName, ConnectedAppClientID),
-	}
 )
 
 //go:generate go run -tags=generate ./gen
 var Config = field.NewConfiguration(
 	ConfigurationFields,
-	field.WithConstraints(ConfigurationConstraints...),
 	field.WithConnectorDisplayName("Tableau"),
 	field.WithHelpUrl("/docs/baton/tableau"),
 	field.WithIconUrl("/static/app-icons/tableau.svg"),
+	field.WithFieldGroups([]field.SchemaFieldGroup{
+		{
+			Name:        PersonalAccessTokenGroup,
+			DisplayName: "Personal access token",
+			HelpText:    "Use a personal access token for authentication.",
+			Fields:      []field.SchemaField{AccessTokenName, AccessTokenSecret, ServerPath, SiteID, APIVersion},
+			Default:     true,
+		},
+		{
+			Name:        ConnectedAppGroup,
+			DisplayName: "Connected app",
+			HelpText:    "Use a direct trust connected app for authentication.",
+			Fields:      []field.SchemaField{ConnectedAppClientID, ConnectedAppSecretID, ConnectedAppSecretValue, ConnectedAppUsername, ServerPath, SiteID, APIVersion},
+			Default:     false,
+		},
+	}),
 )
