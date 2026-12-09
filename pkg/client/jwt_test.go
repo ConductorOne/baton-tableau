@@ -68,7 +68,9 @@ func TestNewConnectedAppJWT_Structure(t *testing.T) {
 	require.True(t, ok, "scp must be a list")
 	require.Len(t, scopes, len(connectedAppScopes))
 	require.Contains(t, scopes, "tableau:users:*")
-	require.Contains(t, scopes, "tableau:groups:*")
+	require.Contains(t, scopes, "tableau:groups:read")
+	require.Contains(t, scopes, "tableau:groups:update")
+	require.NotContains(t, scopes, "tableau:groups:*")
 	// Grant sync reads project, workbook, and view ACLs unconditionally, and
 	// Tableau gates those reads behind their own scope. Its absence would not
 	// show up until a sync against a site with content.

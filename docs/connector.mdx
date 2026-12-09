@@ -130,7 +130,7 @@ Set the connected app's status to **Enabled**. It is created disabled, and a dis
 
 There are no scopes to grant here. A direct trust app carries no scope list of its own — the connector requests these in the signed assertion, and that claim is the only scope control:
 
-`tableau:content:read`, `tableau:sites:read`, `tableau:users:*`, `tableau:groups:*`, `tableau:permissions:read`, `tableau:permissions:update`, `tableau:permissions:delete`
+`tableau:content:read`, `tableau:sites:read`, `tableau:users:*`, `tableau:groups:read`, `tableau:groups:update`, `tableau:permissions:read`, `tableau:permissions:update`, `tableau:permissions:delete`
 
 The connector does not request `tableau:projects:*` or `tableau:workbooks:*`. It reads those objects, which `tableau:content:read` covers, and edits their permissions, which the permission scopes cover. The wildcards would only add project deletion and workbook publishing to what a leaked session could do.
 

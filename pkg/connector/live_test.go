@@ -103,7 +103,7 @@ func TestLiveAccountLifecycle(t *testing.T) {
 
 	// Group membership needs a group to write to, and this test will not invent
 	// one on someone's site. Point BATON_TABLEAU_TEST_GROUP_ID at a throwaway
-	// group to cover the tableau:groups:* half of the scope list as well.
+	// group to cover the tableau:groups:update scope as well.
 	groupID := os.Getenv("BATON_TABLEAU_TEST_GROUP_ID")
 	if groupID == "" {
 		t.Log("BATON_TABLEAU_TEST_GROUP_ID unset; skipping group membership")

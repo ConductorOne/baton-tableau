@@ -40,10 +40,11 @@ const jwtLifetime = 5 * time.Minute
 // tableau:permissions:read rather than tableau:content:read — omit it and
 // sign-in succeeds while the first site with content fails mid-sync.
 //
-// The user and group scopes stay as wildcards because Tableau documents no
-// granular alternative that covers what provisioning does. It publishes
-// tableau:users:create and tableau:users:delete but nothing for the site role
-// update the licence path performs, and nothing granular for groups at all.
+// Group access is limited to reading groups and their members and to adding
+// and removing members, which tableau:groups:read and tableau:groups:update
+// cover. The group wildcard would add group creation and deletion. The user
+// scope stays a wildcard because the package reads, creates, updates and
+// deletes users, which are exactly the four granular user scopes.
 //
 // Tableau publishes no scope covering /site-auth-configurations. A connected
 // app session is refused there with 401 401002 where a personal access token
@@ -54,7 +55,8 @@ var connectedAppScopes = []string{
 	"tableau:content:read",
 	"tableau:sites:read",
 	"tableau:users:*",
-	"tableau:groups:*",
+	"tableau:groups:read",
+	"tableau:groups:update",
 	"tableau:permissions:read",
 	"tableau:permissions:update",
 	"tableau:permissions:delete",
