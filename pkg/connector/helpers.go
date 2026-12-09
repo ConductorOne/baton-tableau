@@ -113,7 +113,7 @@ func parseEntitlementSlug(entitlementID string) (string, error) {
 // that the SDK applies to every resource of the given type.
 func staticPermissionEntitlements(capabilities map[string]string, resourceLabel string, grantableTo ...*v2.ResourceType) []*v2.Entitlement {
 	grantableTo = append(grantableTo, resourceTypeUser, resourceTypeGroup)
-	
+
 	var rv []*v2.Entitlement
 	for key, displayName := range capabilities {
 		entitlement := ent.NewPermissionEntitlement(nil, key,
@@ -126,7 +126,6 @@ func staticPermissionEntitlements(capabilities map[string]string, resourceLabel 
 	}
 	return rv
 }
-
 
 // grantsFromCapabilities creates grants from Tableau grantee capabilities.
 //

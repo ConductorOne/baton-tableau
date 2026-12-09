@@ -95,7 +95,7 @@ func TestLiveAccountLifecycle(t *testing.T) {
 	licenseRes, err := licenseResource("Explorer", nil, 0)
 	require.NoError(t, err)
 
-	_, err = licenses.Grant(ctx, success.Resource, &v2.Entitlement{Resource: licenseRes})
+	_, _, err = licenses.Grant(ctx, success.Resource, &v2.Entitlement{Resource: licenseRes})
 	require.NoError(t, err, "granting a license must work under a connected app")
 
 	_, err = licenses.Revoke(ctx, &v2.Grant{Principal: success.Resource})

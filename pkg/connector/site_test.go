@@ -116,7 +116,13 @@ func newSiteTestClient(t *testing.T, users *siteTestUsers) *client.Client {
 	}))
 	t.Cleanup(srv.Close)
 
-	c, err := client.New(context.Background(), "unused", siteTestSiteID, "token-name", "token-secret", "3.19", srv.URL)
+	c, err := client.New(context.Background(), client.Config{
+		ServerPath:          "unused",
+		SiteID:              siteTestSiteID,
+		APIVersion:          "3.19",
+		BaseURLOverride:     srv.URL,
+		PersonalAccessToken: &client.PersonalAccessToken{Name: "token-name", Secret: "token-secret"},
+	})
 	require.NoError(t, err)
 	return c
 }

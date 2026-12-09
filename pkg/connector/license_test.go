@@ -223,7 +223,13 @@ func newLicenseTestClient(t *testing.T, users map[string]string, puts *[]recorde
 	}))
 	t.Cleanup(srv.Close)
 
-	c, err := client.New(context.Background(), "unused", licenseTestSiteID, "token-name", "token-secret", "3.19", srv.URL)
+	c, err := client.New(context.Background(), client.Config{
+		ServerPath:          "unused",
+		SiteID:              licenseTestSiteID,
+		APIVersion:          "3.19",
+		BaseURLOverride:     srv.URL,
+		PersonalAccessToken: &client.PersonalAccessToken{Name: "token-name", Secret: "token-secret"},
+	})
 	require.NoError(t, err)
 	return c
 }
@@ -782,7 +788,13 @@ func TestLicenseGrant_FailedWriteNoReplacement(t *testing.T) {
 	}))
 	t.Cleanup(srv.Close)
 
-	c, err := client.New(context.Background(), "unused", licenseTestSiteID, "token-name", "token-secret", "3.19", srv.URL)
+	c, err := client.New(context.Background(), client.Config{
+		ServerPath:          "unused",
+		SiteID:              licenseTestSiteID,
+		APIVersion:          "3.19",
+		BaseURLOverride:     srv.URL,
+		PersonalAccessToken: &client.PersonalAccessToken{Name: "token-name", Secret: "token-secret"},
+	})
 	require.NoError(t, err)
 
 	grants, annos, err := newLicenseBuilder(c).Grant(context.Background(), testUserPrincipal("user-1"), testLicenseEntitlement(creator))
