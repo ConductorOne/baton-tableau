@@ -98,7 +98,7 @@ func TestLiveAccountLifecycle(t *testing.T) {
 	_, _, err = licenses.Grant(ctx, success.Resource, &v2.Entitlement{Resource: licenseRes})
 	require.NoError(t, err, "granting a license must work under a connected app")
 
-	_, err = licenses.Revoke(ctx, &v2.Grant{Principal: success.Resource})
+	_, err = licenses.Revoke(ctx, &v2.Grant{Entitlement: &v2.Entitlement{Resource: licenseRes}, Principal: success.Resource})
 	require.NoError(t, err, "revoking a license must work under a connected app")
 
 	// Group membership needs a group to write to, and this test will not invent
