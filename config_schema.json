@@ -116,6 +116,51 @@
       }
     },
     {
+      "name": "connected-app-client-id",
+      "displayName": "Connected App Client ID",
+      "description": "Client ID of a Tableau connected app configured for direct trust",
+      "isRequired": true,
+      "stringField": {
+        "rules": {
+          "isRequired": true
+        }
+      }
+    },
+    {
+      "name": "connected-app-secret-id",
+      "displayName": "Connected App Secret ID",
+      "description": "Secret ID of the Tableau connected app",
+      "isRequired": true,
+      "stringField": {
+        "rules": {
+          "isRequired": true
+        }
+      }
+    },
+    {
+      "name": "connected-app-secret-value",
+      "displayName": "Connected App Secret Value",
+      "description": "Secret value of the Tableau connected app",
+      "isRequired": true,
+      "isSecret": true,
+      "stringField": {
+        "rules": {
+          "isRequired": true
+        }
+      }
+    },
+    {
+      "name": "connected-app-username",
+      "displayName": "Connected App Username",
+      "description": "Email address of the Tableau user the connector acts as. Needs the same site administrator rights as a personal access token owner",
+      "isRequired": true,
+      "stringField": {
+        "rules": {
+          "isRequired": true
+        }
+      }
+    },
+    {
       "name": "server-path",
       "displayName": "Server Path",
       "description": "Base URL of your Tableau Server or Tableau Cloud instance",
@@ -143,5 +188,34 @@
   ],
   "displayName": "Tableau",
   "helpUrl": "/docs/baton/tableau",
-  "iconUrl": "/static/app-icons/tableau.svg"
+  "iconUrl": "/static/app-icons/tableau.svg",
+  "fieldGroups": [
+    {
+      "name": "personal-access-token-group",
+      "displayName": "Personal access token",
+      "helpText": "Use a personal access token for authentication.",
+      "fields": [
+        "access-token-name",
+        "access-token-secret",
+        "server-path",
+        "site-id",
+        "api-version"
+      ],
+      "default": true
+    },
+    {
+      "name": "connected-app-group",
+      "displayName": "Connected app",
+      "helpText": "Use a direct trust connected app for authentication.",
+      "fields": [
+        "connected-app-client-id",
+        "connected-app-secret-id",
+        "connected-app-secret-value",
+        "connected-app-username",
+        "server-path",
+        "site-id",
+        "api-version"
+      ]
+    }
+  ]
 }

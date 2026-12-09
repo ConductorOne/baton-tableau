@@ -75,7 +75,7 @@ func newProjectServer(t *testing.T, workbooks []*client.Workbook) (*httptest.Ser
 
 func newTestProjectBuilder(t *testing.T, ctx context.Context, srv *httptest.Server) *projectBuilder {
 	t.Helper()
-	c, err := client.New(ctx, "", testSiteID, "name", "secret", "", srv.URL)
+	c, err := client.New(ctx, client.Config{SiteID: testSiteID, BaseURLOverride: srv.URL, PersonalAccessToken: &client.PersonalAccessToken{Name: "name", Secret: "secret"}})
 	require.NoError(t, err)
 	return newProjectBuilder(c)
 }
