@@ -112,6 +112,25 @@ Tableau Cloud only, October 2023 and later. A connected app is a site-level trus
 
 > **Note on scopes**: A direct trust app has no scope list of its own. The connector requests scopes in the signed assertion, and that claim is the only scope control, so there is nothing to grant here. It asks for `tableau:content:read`, `tableau:sites:read`, `tableau:users:*`, `tableau:groups:read`, `tableau:groups:update` and the three `tableau:permissions:*` scopes. It deliberately does not ask for `tableau:projects:*` or `tableau:workbooks:*`: it reads those objects, which `tableau:content:read` covers, and edits their permissions, which the permission scopes cover, so the wildcards would only add project deletion and workbook publishing to what a leaked session could do.
 
+Scopes by operation:
+
+| Operation | Tableau REST method | Scope |
+|-----------|---------------------|-------|
+| Read site details | Query Site | `tableau:sites:read` |
+| Sync users | Get Users on Site, Get User on Site | `tableau:users:*` |
+| Sync groups and members | Get Groups, Get Users in Group | `tableau:groups:read` |
+| Sync projects, workbooks and views | Query Projects, Query Workbooks for Site, Query Workbook, Query Views for Workbook | `tableau:content:read` |
+| Sync permissions | List project, default workbook, workbook and view permissions | `tableau:permissions:read` |
+| Create an account | Add User to Site | `tableau:users:*` (`tableau:users:create`) |
+| Delete an account | Remove User from Site | `tableau:users:*` (`tableau:users:delete`) |
+| Change a site role or license | Update User | `tableau:users:*` (`tableau:users:update`) |
+| Add or remove a group member | Add User to Group, Remove User from Group | `tableau:groups:update` |
+| Grant a project, default workbook, workbook or view permission | Add Permissions | `tableau:permissions:update` |
+| Revoke a project, default workbook, workbook or view permission | Delete Permission | `tableau:permissions:delete` |
+| Look up identity providers during account creation | List Site Auth Configurations | None. Tableau offers no JWT scope for this call, so a connected app is refused and the connector uses the site default |
+
+Sync-only deployments still sign the same scope list.
+
 > **Known gap**: Tableau publishes no scope covering site authentication configurations, so IDP discovery during account creation is refused under a connected app — observed as `401002 Unauthorized Access` against a Tableau Cloud site where the same call succeeds under a PAT. The connector treats that refusal as discovery being unavailable only when it signed in with a connected app; under a PAT the same status is a real failure and is reported. When no `idpConfigurationName` is given the connector treats the refusal as discovery being unavailable and falls back to the site's default authentication setting. On a site with several IDPs that is a real behaviour difference: a PAT would stop and ask you to name one, a connected app takes the site default. Set `idpConfigurationName` explicitly if that matters, and provisioning will fail loudly rather than guess.
 
 **Documentation:** https://help.tableau.com/current/online/en-us/connected_apps_direct.htm
