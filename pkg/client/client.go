@@ -63,6 +63,7 @@ package client
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"net/http"
 	"net/url"
@@ -214,11 +215,12 @@ func Login(ctx context.Context, httpClient *http.Client, baseUrl string, cfg Con
 	}
 
 	if resp.StatusCode != http.StatusOK {
+		code := uhttp.GrpcCodeFromHTTPStatus(resp.StatusCode)
 		detail := extractTableauError(resp)
 		if detail != "" {
-			return nil, fmt.Errorf("login failed (HTTP %d): %s", resp.StatusCode, detail)
+			return nil, status.Errorf(code, "login failed (HTTP %d): %s", resp.StatusCode, detail)
 		}
-		return nil, fmt.Errorf("login failed with HTTP status %d", resp.StatusCode)
+		return nil, status.Errorf(code, "login failed with HTTP status %d", resp.StatusCode)
 	}
 
 	var res credentialsResponse
@@ -874,7 +876,7 @@ func (c *Client) doRequest(ctx context.Context, method string, url *url.URL, res
 
 	renewed, loginErr := c.session.renew(ctx, generation, c.login)
 	if loginErr != nil {
-		return annos, status.Errorf(codes.Unauthenticated, "tableau session expired and sign-in failed: %v", loginErr)
+		return annos, signInFailure(loginErr)
 	}
 	if renewed {
 		ctxzap.Extract(ctx).Info("tableau session expired; signed in again")
@@ -941,4 +943,14 @@ func describeError(method string, tableauErr *tableauError, err error) error {
 		return fmt.Errorf("%s request failed (%s): %w", method, detail, err)
 	}
 	return fmt.Errorf("%s request failed: %w", method, err)
+}
+
+func signInFailure(err error) error {
+	if errors.Is(err, context.Canceled) || errors.Is(err, context.DeadlineExceeded) {
+		return fmt.Errorf("tableau session expired and sign-in failed: %w", err)
+	}
+	if code := status.Code(err); code != codes.Unknown && code != codes.OK {
+		return fmt.Errorf("tableau session expired and sign-in failed: %w", err)
+	}
+	return status.Errorf(codes.Unauthenticated, "tableau session expired and sign-in failed: %v", err)
 }

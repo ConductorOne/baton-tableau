@@ -257,3 +257,93 @@ func TestDoRequest_OtherUnauthorizedCodesAreNotRetried(t *testing.T) {
 	require.EqualValues(t, 0, signins.Load())
 	require.EqualValues(t, 1, requests.Load())
 }
+
+func newSigninStatusClient(t *testing.T, signinStatus int, signins *atomic.Int32) *Client {
+	t.Helper()
+
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		if strings.HasSuffix(r.URL.Path, "/auth/signin") {
+			signins.Add(1)
+			w.WriteHeader(signinStatus)
+			return
+		}
+		w.WriteHeader(http.StatusUnauthorized)
+		_, _ = w.Write([]byte(sessionLossBody))
+	}))
+	t.Cleanup(srv.Close)
+
+	c := newTestClient(t, srv)
+	c.login = func(ctx context.Context) (*Credentials, error) {
+		return Login(ctx, srv.Client(), srv.URL, Config{
+			SiteID:              testSiteId,
+			PersonalAccessToken: &PersonalAccessToken{Name: "n", Secret: "s"},
+		})
+	}
+	return c
+}
+
+func TestDoRequest_SigninUnavailableKeepsRetryableCode(t *testing.T) {
+	t.Parallel()
+
+	var signins atomic.Int32
+	c := newSigninStatusClient(t, http.StatusServiceUnavailable, &signins)
+
+	_, _, err := c.GetSite(context.Background())
+	require.Error(t, err)
+	require.Equal(t, codes.Unavailable, status.Code(err))
+	require.EqualValues(t, 1, signins.Load())
+}
+
+func TestDoRequest_SigninTooManyRequestsKeepsRetryableCode(t *testing.T) {
+	t.Parallel()
+
+	var signins atomic.Int32
+	c := newSigninStatusClient(t, http.StatusTooManyRequests, &signins)
+
+	_, _, err := c.GetSite(context.Background())
+	require.Equal(t, codes.Unavailable, status.Code(err))
+	require.EqualValues(t, 1, signins.Load())
+}
+
+func TestDoRequest_SigninUnauthorizedIsUnauthenticated(t *testing.T) {
+	t.Parallel()
+
+	var signins atomic.Int32
+	c := newSigninStatusClient(t, http.StatusUnauthorized, &signins)
+
+	_, _, err := c.GetSite(context.Background())
+	require.Equal(t, codes.Unauthenticated, status.Code(err))
+	require.EqualValues(t, 1, signins.Load())
+}
+
+func TestDoRequest_CancelledSigninIsNotRewrapped(t *testing.T) {
+	t.Parallel()
+
+	rs := newReloginServer(t)
+	c := rs.client(t, "stale-token")
+	c.login = func(ctx context.Context) (*Credentials, error) {
+		return nil, context.Canceled
+	}
+
+	_, _, err := c.GetSite(context.Background())
+	require.ErrorIs(t, err, context.Canceled)
+	require.NotEqual(t, codes.Unauthenticated, status.Code(err))
+}
+
+func TestLogin_MapsHTTPStatusToCode(t *testing.T) {
+	t.Parallel()
+
+	cases := map[int]codes.Code{
+		http.StatusUnauthorized:        codes.Unauthenticated,
+		http.StatusTooManyRequests:     codes.Unavailable,
+		http.StatusInternalServerError: codes.Unavailable,
+		http.StatusBadGateway:          codes.Unavailable,
+	}
+	for httpStatus, want := range cases {
+		var signins atomic.Int32
+		c := newSigninStatusClient(t, httpStatus, &signins)
+		_, err := c.login(context.Background())
+		require.Equal(t, want, status.Code(err), "HTTP %d", httpStatus)
+	}
+}
