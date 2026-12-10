@@ -289,9 +289,18 @@ Click **Rotate** to generate a new Client ID and Secret.
 </Steps>
 ### Step 2: Create Kubernetes configuration files
 
-Create two Kubernetes manifest files for your Tableau connector deployment:
+Create two Kubernetes manifest files for your Tableau connector deployment.
+
+Choose one authentication method: a personal access token or a connected app. Set `BATON_AUTH_METHOD` to select it. The default is `personal-access-token-group`. The connector validates only the settings of the selected method.
+
+<Note>
+A personal access token expires after 15 consecutive days without use, and after one year when used more often. A connected app secret does not expire until you delete it. For a long-running self-hosted connector, a connected app avoids token expiry. Complete the connected app setup in the credential instructions above first.
+</Note>
 
 #### Secrets configuration
+
+<Tabs>
+<Tab title="Personal access token">
 
 ```yaml
 # baton-tableau-secrets.yaml
@@ -304,8 +313,9 @@ stringData:
   # C1 credentials
   BATON_CLIENT_ID: <C1 client ID>
   BATON_CLIENT_SECRET: <C1 client secret>
-  
+
   # Tableau credentials
+  BATON_AUTH_METHOD: personal-access-token-group
   BATON_ACCESS_TOKEN_NAME: <Name of the Tableau access token>
   BATON_ACCESS_TOKEN_SECRET: <Tableau access token>
   BATON_SERVER_PATH: <Base URL for your Tableau server>
@@ -318,6 +328,40 @@ stringData:
   # Optional: include if you want C1 to provision access using this connector
   BATON_PROVISIONING: true
 ```
+
+</Tab>
+<Tab title="Connected app">
+
+```yaml
+# baton-tableau-secrets.yaml
+apiVersion: v1
+kind: Secret
+metadata:
+  name: baton-tableau-secrets
+type: Opaque
+stringData:
+  # C1 credentials
+  BATON_CLIENT_ID: <C1 client ID>
+  BATON_CLIENT_SECRET: <C1 client secret>
+
+  # Tableau credentials
+  BATON_AUTH_METHOD: connected-app-group
+  BATON_CONNECTED_APP_CLIENT_ID: <Connected app client ID>
+  BATON_CONNECTED_APP_SECRET_ID: <Connected app secret ID>
+  BATON_CONNECTED_APP_SECRET_VALUE: <Connected app secret value>
+  BATON_CONNECTED_APP_USERNAME: <Email address of the Tableau user the connector acts as>
+  BATON_SERVER_PATH: <Base URL for your Tableau server>
+  BATON_SITE_ID: <Tableau site ID>
+
+  # Optional: override the Tableau API version (default: 3.27)
+  # BATON_API_VERSION: "3.27"
+
+  # Optional: include if you want C1 to provision access using this connector
+  BATON_PROVISIONING: true
+```
+
+</Tab>
+</Tabs>
 
 Run `--help` to see all available configuration flags and environment variables.
 
