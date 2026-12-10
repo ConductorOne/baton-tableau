@@ -1,0 +1,319 @@
+{
+  "site": {
+    "siteSettings": [
+      {
+        "key": "defaultSiteLanguage"
+      },
+      {
+        "key": "tableauAiSearchEnabled",
+        "value": "false"
+      },
+      {
+        "key": "packagesEnabled",
+        "value": "false"
+      },
+      {
+        "key": "autoWorkbookExtractRefreshMonitoringEnabled",
+        "value": "false"
+      },
+      {
+        "key": "packagesAllowPopups",
+        "value": "false"
+      },
+      {
+        "key": "dataKeyRotationCoolDownPeriod",
+        "value": "7"
+      },
+      {
+        "key": "pulsePremiumDigestControlEnabled",
+        "value": "false"
+      },
+      {
+        "key": "pulseWeeklyDigestDay",
+        "value": "0"
+      },
+      {
+        "key": "groupSetsEnabled",
+        "value": "false"
+      },
+      {
+        "key": "dataAlertsEnabled",
+        "value": "true"
+      },
+      {
+        "key": "generativeAiEmbeddingsModel",
+        "value": ""
+      },
+      {
+        "key": "generativeAiIsDefaultOnlineModels",
+        "value": "true"
+      },
+      {
+        "key": "pulsePremiumGlobalizationEnabled",
+        "value": "false"
+      },
+      {
+        "key": "allowUnsafeEvalForPackagedContent",
+        "value": "true"
+      },
+      {
+        "key": "generativeAiPulseDefinitionAuthoringAssistantGroupId"
+      },
+      {
+        "key": "pulseMonthlyDigestDateOrDay",
+        "value": "1"
+      },
+      {
+        "key": "azureAIResourceName",
+        "value": ""
+      },
+      {
+        "key": "namedSharingEnabled",
+        "value": "true"
+      },
+      {
+        "key": "pulsePremiumConsumptionEnabled",
+        "value": "false"
+      },
+      {
+        "key": "pulsePremiumScaleEnabled",
+        "value": "false"
+      },
+      {
+        "key": "recycleBinContentLifespan",
+        "value": "30"
+      },
+      {
+        "key": "generativeAiQueryParsingModel",
+        "value": ""
+      },
+      {
+        "key": "requestAccessForAIEnabled",
+        "value": "false"
+      },
+      {
+        "key": "onPremLLMOAuthConfigId",
+        "value": ""
+      },
+      {
+        "key": "generativeAiAgenticSubscriptionsEnabled",
+        "value": "false"
+      },
+      {
+        "key": "tableauKnowledgeEnabled",
+        "value": "true"
+      },
+      {
+        "key": "tableauStudioAgentActivated",
+        "value": "false"
+      },
+      {
+        "key": "hybridSearchEnabled",
+        "value": "true"
+      },
+      {
+        "key": "tableauAiSearchGroupId"
+      },
+      {
+        "key": "contentMobilityEnabled",
+        "value": "false"
+      },
+      {
+        "key": "ekmCredEnabled",
+        "value": "false"
+      },
+      {
+        "key": "contentMobilityAllowedGroupLuid"
+      },
+      {
+        "key": "azureAISubscriptionID",
+        "value": ""
+      },
+      {
+        "key": "pulsePremiumInsightsEnabled",
+        "value": "false"
+      },
+      {
+        "key": "tableauKnowledgeActivated",
+        "value": "false"
+      },
+      {
+        "key": "pulseMSTeamsNotificationsEnabled",
+        "value": "false"
+      },
+      {
+        "key": "pulseDigestStartTime",
+        "value": "0"
+      },
+      {
+        "key": "collectionsEnabled",
+        "value": "true"
+      },
+      {
+        "key": "pulseMonthlyDigestDayOrWeek",
+        "value": "0"
+      },
+      {
+        "key": "commentingEnabled",
+        "value": "true"
+      },
+      {
+        "key": "guestAccessEnabled",
+        "value": "false"
+      },
+      {
+        "key": "mcpSettings",
+        "value": "{}"
+      },
+      {
+        "key": "generativeAiPulseDefinitionAuthoringAssistantEnabled",
+        "value": "false"
+      },
+      {
+        "key": "extensionPackageAllowedOrigins",
+        "value": ""
+      },
+      {
+        "key": "pulsePremiumGAIEnabled",
+        "value": "false"
+      },
+      {
+        "key": "dashboardQAEnabled",
+        "value": "false"
+      },
+      {
+        "key": "onPremLLMProvider",
+        "value": ""
+      },
+      {
+        "key": "azureAITenantId",
+        "value": ""
+      },
+      {
+        "key": "isRecycleBinEnabled",
+        "value": "true"
+      },
+      {
+        "key": "generativeAiVizAndCalcGenerationModel",
+        "value": ""
+      },
+      {
+        "key": "hostURL",
+        "value": ""
+      },
+      {
+        "key": "tableauStudioAgentGroupId"
+      },
+      {
+        "key": "azureAIResourceGroup",
+        "value": ""
+      },
+      {
+        "key": "commentingMentionsEnabled",
+        "value": "true"
+      },
+      {
+        "key": "generativeAiAgenticSubscriptionsGroupLuid"
+      },
+      {
+        "key": "progressDialogEnabled",
+        "value": "true"
+      },
+      {
+        "key": "pulseEmailNotificationsEnabled",
+        "value": "true"
+      },
+      {
+        "key": "scimAttributesEnabled",
+        "value": "false"
+      },
+      {
+        "key": "pulseSlackNotificationsEnabled",
+        "value": "true"
+      },
+      {
+        "key": "onPremLLMAuthMode",
+        "value": "None"
+      },
+      {
+        "key": "allowUnsafeInlineForPackagedContent",
+        "value": "true"
+      },
+      {
+        "key": "einsteinCopilotForTableauEnabled",
+        "value": "true"
+      },
+      {
+        "key": "extensionPackageRestAllowlist",
+        "value": "[]"
+      },
+      {
+        "key": "subscriptionAndDDAEmailLinksEnabled",
+        "value": "true"
+      }
+    ],
+    "adminMode": "ContentAndUsers",
+    "allowSubscriptionAttachments": true,
+    "askDataMode": "DisabledAlways",
+    "attributeCaptureEnabled": false,
+    "authoringEnabled": true,
+    "autoExtractRefreshMonitoringEnabled": true,
+    "autoFlowRunMonitoringEnabled": true,
+    "autoSuspendRefreshEnabled": true,
+    "autoSuspendRefreshInactivityWindow": 32,
+    "catalogingEnabled": true,
+    "cmekEnabled": false,
+    "commentingEnabled": true,
+    "commentingMentionsEnabled": true,
+    "contentMigrationToolEnabled": false,
+    "contentUrl": "examplesite",
+    "customSubscriptionEmailEnabled": false,
+    "customSubscriptionFooterEnabled": false,
+    "dataAccelerationMode": "adaptive_data_acceleration_default",
+    "dataAlertsEnabled": true,
+    "derivedPermissionsEnabled": true,
+    "disableSubscriptions": false,
+    "dqwSubscriptionsEnabled": false,
+    "editingFlowsEnabled": true,
+    "explainDataEnabled": true,
+    "extractEncryptionMode": "disabled",
+    "flowAutoSaveEnabled": true,
+    "flowsEnabled": true,
+    "generativeAiDataCatalog": false,
+    "generativeAiPrep": false,
+    "generativeAiPulse": false,
+    "generativeAiWebAuthoring": false,
+    "generativeAiWebAuthoringOnPremEnabled": false,
+    "groupAssertionsConnectedAppsEnabled": false,
+    "groupAssertionsEnabled": false,
+    "groupAssertionsOIDCEnabled": false,
+    "groupAssertionsSAMLEnabled": false,
+    "groupSetsEnabled": false,
+    "guestAccessEnabled": false,
+    "id": "ba4666cd-d254-5d24-ac08-3030b6d9a193",
+    "loginBasedLicenseManagementEnabled": false,
+    "mfaEnforcementExemption": false,
+    "name": "examplesite",
+    "namedSharingEnabled": true,
+    "personalSpaceEnabled": true,
+    "personalSpaceStorageQuota": "2000",
+    "recycleBinEnabled": true,
+    "refreshTokenAbsoluteExpiry": "15552000",
+    "requestAccessEnabled": true,
+    "revisionHistoryEnabled": true,
+    "revisionLimit": "10",
+    "runNowEnabled": true,
+    "schedulingFlowsEnabled": true,
+    "selfServiceScheduleForRefreshEnabled": true,
+    "state": "Active",
+    "storageQuota": "2048",
+    "subscribeOthersEnabled": true,
+    "tierCreatorCapacity": "1",
+    "tierExplorerCapacity": "1",
+    "tierViewerCapacity": "1",
+    "useDefaultTimeZone": true,
+    "userQuota": "3",
+    "userVisibilityMode": "FULL",
+    "webExtractionEnabled": true
+  }
+}

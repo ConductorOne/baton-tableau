@@ -1,0 +1,7 @@
+{
+  "error": {
+    "summary": "Method Not Allowed",
+    "detail": "The HTTP method 'POST' is not supported for the given resource",
+    "code": "405000"
+  }
+}

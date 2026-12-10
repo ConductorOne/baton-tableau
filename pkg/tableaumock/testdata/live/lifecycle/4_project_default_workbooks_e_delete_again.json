@@ -1,0 +1,7 @@
+{
+  "error": {
+    "summary": "Resource Not Found",
+    "detail": "Capability 'Read' with mode 'Allow' was not assigned to 'user' 'bf7730af-b6db-5f95-abe9-ee5fddb27426'.",
+    "code": "404021"
+  }
+}

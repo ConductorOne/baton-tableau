@@ -1,0 +1,7 @@
+{
+  "error": {
+    "summary": "Bad Request",
+    "detail": "Payload is either malformed or incomplete. (0x5CE10192 : Missing user information in the request.)",
+    "code": "400000"
+  }
+}

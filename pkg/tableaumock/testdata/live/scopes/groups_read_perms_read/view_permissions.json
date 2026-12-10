@@ -1,0 +1,58 @@
+{
+  "permissions": {
+    "view": {
+      "owner": {
+        "id": "349f73bc-98a7-5ddc-9209-300dc3456643"
+      },
+      "id": "a32d4fab-0eb5-5883-851e-2a447d97cabe",
+      "name": "View 1"
+    },
+    "granteeCapabilities": [
+      {
+        "group": {
+          "id": "9c9ce55c-50ef-592d-80f8-d3adfd37cdaa"
+        },
+        "capabilities": {
+          "capability": [
+            {
+              "mode": "Allow",
+              "name": "ExportData"
+            },
+            {
+              "mode": "Allow",
+              "name": "ShareView"
+            },
+            {
+              "mode": "Allow",
+              "name": "ViewComments"
+            },
+            {
+              "mode": "Allow",
+              "name": "ExportImage"
+            },
+            {
+              "mode": "Allow",
+              "name": "AddComment"
+            },
+            {
+              "mode": "Allow",
+              "name": "ViewUnderlyingData"
+            },
+            {
+              "mode": "Allow",
+              "name": "Connect"
+            },
+            {
+              "mode": "Allow",
+              "name": "Read"
+            },
+            {
+              "mode": "Allow",
+              "name": "Filter"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

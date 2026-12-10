@@ -1,0 +1,71 @@
+{
+  "permissions": {
+    "workbook": {
+      "owner": {
+        "id": "349f73bc-98a7-5ddc-9209-300dc3456643"
+      },
+      "id": "f3f5a532-2e19-5c85-8a2a-6551065b71d2",
+      "name": "workbook-content-url-4"
+    },
+    "granteeCapabilities": [
+      {
+        "group": {
+          "id": "9c9ce55c-50ef-592d-80f8-d3adfd37cdaa"
+        },
+        "capabilities": {
+          "capability": [
+            {
+              "mode": "Allow",
+              "name": "ExportData"
+            },
+            {
+              "mode": "Allow",
+              "name": "ShareView"
+            },
+            {
+              "mode": "Allow",
+              "name": "ViewComments"
+            },
+            {
+              "mode": "Allow",
+              "name": "ExportImage"
+            },
+            {
+              "mode": "Allow",
+              "name": "AddComment"
+            },
+            {
+              "mode": "Allow",
+              "name": "ViewUnderlyingData"
+            },
+            {
+              "mode": "Allow",
+              "name": "Connect"
+            },
+            {
+              "mode": "Allow",
+              "name": "Read"
+            },
+            {
+              "mode": "Allow",
+              "name": "Filter"
+            }
+          ]
+        }
+      },
+      {
+        "user": {
+          "id": "bf7730af-b6db-5f95-abe9-ee5fddb27426"
+        },
+        "capabilities": {
+          "capability": [
+            {
+              "mode": "Deny",
+              "name": "Read"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

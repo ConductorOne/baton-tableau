@@ -1,0 +1,30 @@
+{
+  "method": "PUT",
+  "path": "sites/ba4666cd-d254-5d24-ac08-3030b6d9a193/projects/c258d03c-3b91-56ff-b367-b02d4f322df9/default-permissions/workbooks",
+  "request_headers": {
+    "Accept": "application/json",
+    "Content-Type": "application/json"
+  },
+  "request_body": "{\"permissions\": {\"granteeCapabilities\": [{\"user\": {\"id\": \"bf7730af-b6db-5f95-abe9-ee5fddb27426\"}, \"capabilities\": {\"capability\": [{\"name\": \"Read\", \"mode\": \"Allow\"}]}}]}}",
+  "status": 200,
+  "response_headers": {
+    "Date": "Thu, 10 Dec 2026 15:09:56 GMT",
+    "Content-Type": "application/json;charset=utf-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "close",
+    "x-xss-protection": "1; mode=block",
+    "vary": "Accept-Encoding",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-ua-compatible": "IE=Edge",
+    "strict-transport-security": "max-age=31536000; includeSubDomains",
+    "x-tableau": "Tableau Server",
+    "p3p": "CP=\"NON\"",
+    "global-session-header": "<redacted>",
+    "Server": "sfdcedge",
+    "X-SFDC-Request-Id": "f607e10a142fce8dece774b7efee2db9",
+    "X-Request-Id": "f607e10a142fce8dece774b7efee2db9",
+    "X-SFDC-Edge-Cache": "none"
+  },
+  "body_bytes": 704
+}

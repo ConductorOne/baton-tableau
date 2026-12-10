@@ -1,0 +1,31 @@
+{
+  "method": "GET",
+  "path": "sites/ba4666cd-d254-5d24-ac08-3030b6d9a193/users?filter=bogus:eq:x",
+  "request_headers": {
+    "Accept": "application/json"
+  },
+  "request_body": null,
+  "status": 400,
+  "response_headers": {
+    "Date": "Thu, 10 Dec 2026 15:09:47 GMT",
+    "Content-Type": "application/json",
+    "Transfer-Encoding": "chunked",
+    "Connection": "close",
+    "x-tableau": "Tableau Server",
+    "p3p": "CP=\"NON\"",
+    "x-ua-compatible": "IE=Edge",
+    "strict-transport-security": "max-age=31536000; includeSubDomains",
+    "tableau_error_source": "Client",
+    "x-xss-protection": "1; mode=block",
+    "tableau_status_code": "3",
+    "global-session-header": "<redacted>",
+    "tableau_error_code": "0xB4EAB088",
+    "tableau_service_name": "vizportal",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "Server": "sfdcedge",
+    "X-SFDC-Request-Id": "73118f6471074a111f76d9d39f31b13e",
+    "X-Request-Id": "73118f6471074a111f76d9d39f31b13e"
+  },
+  "body_bytes": 193
+}

@@ -1,0 +1,7 @@
+{
+  "error": {
+    "summary": "Unauthorized Access",
+    "detail": "No authentication credentials were provided.",
+    "code": "401000"
+  }
+}

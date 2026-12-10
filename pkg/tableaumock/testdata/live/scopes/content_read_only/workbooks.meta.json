@@ -1,0 +1,29 @@
+{
+  "method": "GET",
+  "path": "sites/ba4666cd-d254-5d24-ac08-3030b6d9a193/workbooks?pageSize=100&pageNumber=1",
+  "request_headers": {
+    "Accept": "application/json"
+  },
+  "request_body": null,
+  "status": 200,
+  "response_headers": {
+    "Date": "Thu, 10 Dec 2026 15:10:05 GMT",
+    "Content-Type": "application/json;charset=utf-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "close",
+    "x-tableau": "Tableau Server",
+    "strict-transport-security": "max-age=31536000; includeSubDomains",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "p3p": "CP=\"NON\"",
+    "x-ua-compatible": "IE=Edge",
+    "x-content-type-options": "nosniff",
+    "x-xss-protection": "1; mode=block",
+    "vary": "Accept-Encoding",
+    "global-session-header": "<redacted>",
+    "Server": "sfdcedge",
+    "X-SFDC-Request-Id": "9cf1273a7cb3b567acfdb5d6fbcf317c",
+    "X-Request-Id": "9cf1273a7cb3b567acfdb5d6fbcf317c",
+    "X-SFDC-Edge-Cache": "none"
+  },
+  "body_bytes": 1381
+}

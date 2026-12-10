@@ -1,0 +1,18 @@
+{
+  "siteAuthConfigurations": {
+    "siteAuthConfiguration": [
+      {
+        "authSetting": "ServerDefault",
+        "enabled": true,
+        "idpConfigurationId": "1c62bf71-286c-5b56-975c-f45bf2ef0a13",
+        "idpConfigurationName": "Tableau"
+      },
+      {
+        "authSetting": "TableauIDWithMFA",
+        "enabled": true,
+        "idpConfigurationId": "20d2e39a-b212-534f-b261-8ae4307e1044",
+        "idpConfigurationName": "Tableau with MFA"
+      }
+    ]
+  }
+}

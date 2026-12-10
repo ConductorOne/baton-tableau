@@ -1,0 +1,33 @@
+{
+  "pagination": {
+    "pageNumber": "1",
+    "pageSize": "100",
+    "totalAvailable": "2"
+  },
+  "projects": {
+    "project": [
+      {
+        "owner": {
+          "id": "b4e57da8-def3-563d-a0d9-d31e029a1aa8"
+        },
+        "contentPermissions": "ManagedByOwner",
+        "createdAt": "2026-12-09T19:38:09Z",
+        "description": "The default project that was automatically created by Tableau.",
+        "id": "c258d03c-3b91-56ff-b367-b02d4f322df9",
+        "name": "default",
+        "updatedAt": "2026-12-09T19:38:09Z"
+      },
+      {
+        "owner": {
+          "id": "e4c15d24-b9c5-5a3c-9735-e9f838d49c6f"
+        },
+        "contentPermissions": "ManagedByOwner",
+        "createdAt": "2026-12-09T19:38:11Z",
+        "description": "This project includes automatically uploaded samples.",
+        "id": "ae257df0-b167-5294-85ed-c4c5489c11eb",
+        "name": "Project 1",
+        "updatedAt": "2026-12-09T19:38:11Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "error": {
+    "summary": "Resource Conflict",
+    "detail": "User 'user8@example.com' was already added to site 'ba4666cd-d254-5d24-ac08-3030b6d9a193'",
+    "code": "409017"
+  }
+}

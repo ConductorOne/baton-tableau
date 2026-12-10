@@ -1,0 +1,30 @@
+{
+  "method": "POST",
+  "path": "sites/ba4666cd-d254-5d24-ac08-3030b6d9a193/users",
+  "request_headers": {
+    "Accept": "application/json",
+    "Content-Type": "application/json"
+  },
+  "request_body": "{\"user\": {\"name\": \"user10@example.com\", \"siteRole\": \"Unlicensed\", \"authSetting\": \"TableauIDWithMFA\"}}",
+  "status": 201,
+  "response_headers": {
+    "Date": "Thu, 10 Dec 2026 15:09:53 GMT",
+    "Content-Type": "application/json;charset=utf-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "close",
+    "global-session-header": "<redacted>",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "strict-transport-security": "max-age=31536000; includeSubDomains",
+    "x-content-type-options": "nosniff",
+    "x-tableau": "Tableau Server",
+    "x-ua-compatible": "IE=Edge",
+    "x-xss-protection": "1; mode=block",
+    "p3p": "CP=\"NON\"",
+    "location": "/api/3.27/sites/ba4666cd-d254-5d24-ac08-3030b6d9a193/users/3bd5a5e7-2f9b-56cd-b2ef-f7d70141d387",
+    "Server": "sfdcedge",
+    "X-SFDC-Request-Id": "f45176209d20d41bea98a723dfdc8055",
+    "X-Request-Id": "f45176209d20d41bea98a723dfdc8055",
+    "X-SFDC-Edge-Cache": "none"
+  },
+  "body_bytes": 282
+}

@@ -1,0 +1,7 @@
+{
+  "error": {
+    "summary": "Bad Request",
+    "detail": "The filter query contains an operator associated with the key 'name' which is unknown for this api version. (0xB4EAB088 : Unknown operator used in filter)",
+    "code": "400065"
+  }
+}

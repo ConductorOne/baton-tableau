@@ -1,0 +1,7 @@
+{
+  "error": {
+    "summary": "Bad Request",
+    "detail": "Invalid site role:  'NotARole' is malformed or is not a supported user role in this version of Tableau. (0x5CE10192)",
+    "code": "400013"
+  }
+}

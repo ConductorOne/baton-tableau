@@ -1,0 +1,40 @@
+{
+  "pagination": {
+    "pageNumber": "1",
+    "pageSize": "100",
+    "totalAvailable": "2"
+  },
+  "users": {
+    "user": [
+      {
+        "domain": {
+          "name": "external"
+        },
+        "authSetting": "ServerDefault",
+        "email": "user1@example.com",
+        "externalAuthUserId": "extauth-2",
+        "fullName": "Tableau System Account",
+        "id": "349f73bc-98a7-5ddc-9209-300dc3456643",
+        "language": "en",
+        "locale": "",
+        "name": "user1@example.com",
+        "siteRole": "ServerAdministrator"
+      },
+      {
+        "domain": {
+          "name": "TABID_WITH_MFA"
+        },
+        "authSetting": "TableauIDWithMFA",
+        "email": "acting-user@example.com",
+        "externalAuthUserId": "extauth-1",
+        "fullName": "Full 1",
+        "id": "e4c15d24-b9c5-5a3c-9735-e9f838d49c6f",
+        "language": "en",
+        "lastLogin": "2026-12-10T15:10:20Z",
+        "locale": "",
+        "name": "acting-user@example.com",
+        "siteRole": "SiteAdministratorCreator"
+      }
+    ]
+  }
+}

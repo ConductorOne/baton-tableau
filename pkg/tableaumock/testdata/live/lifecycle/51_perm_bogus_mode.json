@@ -1,0 +1,7 @@
+{
+  "error": {
+    "summary": "Resource Not Found",
+    "detail": "Capability 'Read' with mode 'Maybe' could not be found.",
+    "code": "404013"
+  }
+}

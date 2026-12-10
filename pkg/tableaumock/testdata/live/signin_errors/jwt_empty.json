@@ -1,0 +1,7 @@
+{
+  "error": {
+    "summary": "Bad Request",
+    "detail": "The credential is empty in the request. Please provide a valid credential in request. Accepted credential type are personalAccessToken with clientId, jsonWebToken or username and password. (0x5CE10192 : The credential is empty in the request)",
+    "code": "400000"
+  }
+}

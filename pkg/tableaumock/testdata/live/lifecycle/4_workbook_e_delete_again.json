@@ -1,0 +1,7 @@
+{
+  "error": {
+    "summary": "Resource Not Found",
+    "detail": "Workbook 'f3f5a532-2e19-5c85-8a2a-6551065b71d2' does not have capability 'Read' set for user 'bf7730af-b6db-5f95-abe9-ee5fddb27426' with mode 'Allow'. No permission to delete.",
+    "code": "404014"
+  }
+}

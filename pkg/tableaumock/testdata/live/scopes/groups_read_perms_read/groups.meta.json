@@ -1,0 +1,29 @@
+{
+  "method": "GET",
+  "path": "sites/ba4666cd-d254-5d24-ac08-3030b6d9a193/groups?pageSize=100&pageNumber=1",
+  "request_headers": {
+    "Accept": "application/json"
+  },
+  "request_body": null,
+  "status": 200,
+  "response_headers": {
+    "Date": "Thu, 10 Dec 2026 15:10:20 GMT",
+    "Content-Type": "application/json;charset=utf-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "close",
+    "global-session-header": "<redacted>",
+    "strict-transport-security": "max-age=31536000; includeSubDomains",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-xss-protection": "1; mode=block",
+    "x-ua-compatible": "IE=Edge",
+    "x-tableau": "Tableau Server",
+    "p3p": "CP=\"NON\"",
+    "vary": "Accept-Encoding",
+    "Server": "sfdcedge",
+    "X-SFDC-Request-Id": "2f2177c3dcaecffd8ce3d9dae974d8ab",
+    "X-Request-Id": "2f2177c3dcaecffd8ce3d9dae974d8ab",
+    "X-SFDC-Edge-Cache": "none"
+  },
+  "body_bytes": 183
+}

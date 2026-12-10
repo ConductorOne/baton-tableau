@@ -1,0 +1,43 @@
+{
+  "permissions": {
+    "project": {
+      "owner": {
+        "id": "b4e57da8-def3-563d-a0d9-d31e029a1aa8"
+      },
+      "id": "c258d03c-3b91-56ff-b367-b02d4f322df9",
+      "name": "default"
+    },
+    "granteeCapabilities": [
+      {
+        "group": {
+          "id": "9c9ce55c-50ef-592d-80f8-d3adfd37cdaa"
+        },
+        "capabilities": {
+          "capability": [
+            {
+              "mode": "Allow",
+              "name": "Write"
+            },
+            {
+              "mode": "Allow",
+              "name": "Read"
+            }
+          ]
+        }
+      },
+      {
+        "user": {
+          "id": "bf7730af-b6db-5f95-abe9-ee5fddb27426"
+        },
+        "capabilities": {
+          "capability": [
+            {
+              "mode": "Allow",
+              "name": "Read"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

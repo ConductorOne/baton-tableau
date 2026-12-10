@@ -1,6 +1,6 @@
 # tableaumock
 
-An in-memory Tableau REST server for tests. It speaks the JSON API that `pkg/client` uses. Status codes, error codes and error text copy what a live Tableau Cloud site returned.
+An in-memory Tableau REST server for tests. It speaks the JSON API that `pkg/client` uses. See [BEHAVIOR.md](BEHAVIOR.md) for what is known about each behavior. Only rows marked `verified-live` are known to match the real site. Other rows are `documented`, `assumed` or `connector-expected`.
 
 ## Quick start
 

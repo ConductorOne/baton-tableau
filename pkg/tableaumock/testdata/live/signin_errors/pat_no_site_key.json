@@ -1,0 +1,7 @@
+{
+  "error": {
+    "summary": "Bad Request",
+    "detail": "Payload is either malformed or incomplete. (0x5CE10192 : The request is missing the credentials or site elements)",
+    "code": "400000"
+  }
+}

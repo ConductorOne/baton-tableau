@@ -1,0 +1,7 @@
+{
+  "error": {
+    "summary": "Resource Not Found",
+    "detail": "Version '9.9' is not a valid version of the API.",
+    "code": "404001"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "error": {
+    "summary": "Forbidden",
+    "detail": "Permissions for view 'a32d4fab-0eb5-5883-851e-2a447d97cabe' cannot be changed because they are currently inherited from the parent workbook. View permissions can be changed if the parent workbook has its tab display option set to 'Hide Tabs'.",
+    "code": "403096"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "error": {
+    "summary": "Bad Request",
+    "detail": "Invalid page size '-1'. (0xB4EAB088 : paging param is less than 0)",
+    "code": "400007"
+  }
+}

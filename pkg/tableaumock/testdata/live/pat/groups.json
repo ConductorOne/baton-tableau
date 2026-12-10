@@ -1,0 +1,18 @@
+{
+  "pagination": {
+    "pageNumber": "1",
+    "pageSize": "100",
+    "totalAvailable": "1"
+  },
+  "groups": {
+    "group": [
+      {
+        "domain": {
+          "name": "local"
+        },
+        "id": "9c9ce55c-50ef-592d-80f8-d3adfd37cdaa",
+        "name": "All Users"
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "method": "DELETE",
+  "path": "auth/signout",
+  "request_headers": {
+    "Accept": "application/json"
+  },
+  "request_body": null,
+  "status": 405,
+  "response_headers": {
+    "Date": "Thu, 10 Dec 2026 15:09:43 GMT",
+    "Content-Type": "application/json",
+    "Transfer-Encoding": "chunked",
+    "Connection": "close",
+    "x-tableau": "Tableau Server",
+    "access-control-allow-credentials": "true",
+    "p3p": "CP=\"NON\"",
+    "access-control-allow-headers": "Origin, X-Requested-With, Content-Type, Accept",
+    "x-ua-compatible": "IE=Edge",
+    "strict-transport-security": "max-age=31536000; includeSubDomains",
+    "tableau_error_source": "Client",
+    "vary": "Origin",
+    "tableau_status_code": "5",
+    "global-session-header": "<redacted>",
+    "tableau_error_code": "0xA4C5B7AC",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-xss-protection": "1; mode=block",
+    "tableau_service_name": "vizportal",
+    "x-content-type-options": "nosniff",
+    "access-control-allow-methods": "POST, OPTIONS",
+    "Server": "sfdcedge",
+    "X-SFDC-Request-Id": "7fe9883b84877425b71413e698fb1b19",
+    "X-Request-Id": "7fe9883b84877425b71413e698fb1b19"
+  },
+  "body_bytes": 134
+}

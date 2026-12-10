@@ -1,0 +1,7 @@
+{
+  "error": {
+    "summary": "Bad Request",
+    "detail": "Invalid page number '5'. (0xB4EAB088 : The start index '20' is greater than or equal to the total count.)",
+    "code": "400006"
+  }
+}

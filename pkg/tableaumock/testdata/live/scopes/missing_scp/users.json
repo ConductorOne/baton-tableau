@@ -1,0 +1,27 @@
+{
+  "pagination": {
+    "pageNumber": "1",
+    "pageSize": "100",
+    "totalAvailable": "1"
+  },
+  "users": {
+    "user": [
+      {
+        "domain": {
+          "name": "TABID_WITH_MFA"
+        },
+        "authSetting": "TableauIDWithMFA",
+        "email": "acting-user@example.com",
+        "externalAuthUserId": "extauth-1",
+        "fullName": "Full 1",
+        "id": "e4c15d24-b9c5-5a3c-9735-e9f838d49c6f",
+        "idpConfigurationId": "20d2e39a-b212-534f-b261-8ae4307e1044",
+        "language": "en",
+        "lastLogin": "2026-12-10T15:10:18Z",
+        "locale": "",
+        "name": "acting-user@example.com",
+        "siteRole": "SiteAdministratorCreator"
+      }
+    ]
+  }
+}

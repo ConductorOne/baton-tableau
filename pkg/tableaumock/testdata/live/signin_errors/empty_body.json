@@ -1,0 +1,7 @@
+{
+  "error": {
+    "summary": "Bad Request",
+    "detail": "Required request body is missing: public com.tableausoftware.api.rest.IRestApiResponse com.tableausoftware.api.rest.auth.RestApiAuthController.signIn(com.tableausoftware.api.rest.util.RestApiVersion,com.tableausoftware.api.rest.viewmodels.TsRequest,jakarta.servlet.http.HttpServletRequest,jakarta.servlet.http.HttpServletResponse) throws java.lang.Exception",
+    "code": "400000"
+  }
+}

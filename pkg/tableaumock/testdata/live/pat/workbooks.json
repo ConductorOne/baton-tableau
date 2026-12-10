@@ -1,0 +1,63 @@
+{
+  "pagination": {
+    "pageNumber": "1",
+    "pageSize": "100",
+    "totalAvailable": "2"
+  },
+  "workbooks": {
+    "workbook": [
+      {
+        "project": {
+          "id": "ae257df0-b167-5294-85ed-c4c5489c11eb",
+          "name": "Project 1"
+        },
+        "location": {
+          "id": "ae257df0-b167-5294-85ed-c4c5489c11eb",
+          "name": "Project 1",
+          "type": "Project"
+        },
+        "owner": {
+          "id": "349f73bc-98a7-5ddc-9209-300dc3456643",
+          "name": "user1@example.com"
+        },
+        "tags": {},
+        "contentUrl": "workbook-content-url-4",
+        "createdAt": "2026-12-09T19:38:19Z",
+        "defaultViewId": "a32d4fab-0eb5-5883-851e-2a447d97cabe",
+        "encryptExtracts": "false",
+        "id": "f3f5a532-2e19-5c85-8a2a-6551065b71d2",
+        "name": "workbook-content-url-4",
+        "showTabs": "true",
+        "size": "2",
+        "updatedAt": "2026-12-09T19:38:20Z",
+        "webpageUrl": "https://tableau.example.com/#/site/examplesite/workbooks/3350271"
+      },
+      {
+        "project": {
+          "id": "ae257df0-b167-5294-85ed-c4c5489c11eb",
+          "name": "Project 1"
+        },
+        "location": {
+          "id": "ae257df0-b167-5294-85ed-c4c5489c11eb",
+          "name": "Project 1",
+          "type": "Project"
+        },
+        "owner": {
+          "id": "349f73bc-98a7-5ddc-9209-300dc3456643",
+          "name": "user1@example.com"
+        },
+        "tags": {},
+        "contentUrl": "workbook-content-url-5",
+        "createdAt": "2026-12-09T19:38:21Z",
+        "defaultViewId": "acbc2f88-d1d8-5499-b2f1-c071fff5cdd5",
+        "encryptExtracts": "false",
+        "id": "cc648e35-a0bb-5a88-8fa0-0fa3966e0406",
+        "name": "Workbook 2",
+        "showTabs": "true",
+        "size": "1",
+        "updatedAt": "2026-12-09T19:38:22Z",
+        "webpageUrl": "https://tableau.example.com/#/site/examplesite/workbooks/3350272"
+      }
+    ]
+  }
+}
