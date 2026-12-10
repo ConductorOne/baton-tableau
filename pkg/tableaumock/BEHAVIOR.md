@@ -1,5 +1,7 @@
 # Mock behavior ledger
 
+Provenance: `verified-live` means captured on 2026-12-10 from a ConductorOne Tableau Cloud trial site with sample data, on API 3.27. No customer data was used. See `testdata/live/README.md`.
+
 This file lists what `tableaumock` does and how well each behavior is known.
 
 Capture facts: live Tableau Cloud, 2026-12-10, API 3.27. Auth is PAT or JWT as noted in each row.

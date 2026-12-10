@@ -1,6 +1,6 @@
 # tableaumock
 
-An in-memory Tableau REST server for tests. It speaks the JSON API that `pkg/client` uses. See [BEHAVIOR.md](BEHAVIOR.md) for what is known about each behavior. Only rows marked `verified-live` are known to match the real site. Other rows are `documented`, `assumed` or `connector-expected`.
+An in-memory Tableau REST server for tests. It speaks the JSON API that `pkg/client` uses. See [BEHAVIOR.md](BEHAVIOR.md) for what is known about each behavior. Only rows marked `verified-live` are known to match the real site. Those rows come from a Tableau Cloud trial site with sample data. They do not come from a customer environment. Other rows are `documented`, `assumed` or `connector-expected`.
 
 ## Quick start
 
