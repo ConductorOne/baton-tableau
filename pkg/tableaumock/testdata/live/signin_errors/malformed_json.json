@@ -1,0 +1,7 @@
+{
+  "error": {
+    "summary": "Bad Request",
+    "detail": "Payload is either malformed or incomplete",
+    "code": "400000"
+  }
+}

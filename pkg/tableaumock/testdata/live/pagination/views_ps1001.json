@@ -1,0 +1,7 @@
+{
+  "error": {
+    "summary": "Forbidden",
+    "detail": "The page size given '1001', is greater than the max page size of '1000'.",
+    "code": "403014"
+  }
+}

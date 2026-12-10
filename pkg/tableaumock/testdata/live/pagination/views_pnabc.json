@@ -1,0 +1,7 @@
+{
+  "error": {
+    "summary": "Bad Request",
+    "detail": "Invalid page number 'abc'. (0xB4EAB088 : paging param could not be parsed)",
+    "code": "400006"
+  }
+}

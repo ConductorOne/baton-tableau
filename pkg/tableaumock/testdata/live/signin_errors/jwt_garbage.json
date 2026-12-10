@@ -1,0 +1,7 @@
+{
+  "error": {
+    "summary": "Signin Error",
+    "detail": "Error signing in to Tableau Server (10084)",
+    "code": "401001"
+  }
+}

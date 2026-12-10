@@ -1,0 +1,7 @@
+{
+  "error": {
+    "summary": "Resource Not Found",
+    "detail": "Workbook 'b88880a1-7267-5f54-a61a-46019b62d776' could not be found.",
+    "code": "404006"
+  }
+}

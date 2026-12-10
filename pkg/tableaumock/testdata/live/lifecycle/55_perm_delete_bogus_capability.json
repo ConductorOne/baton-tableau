@@ -1,0 +1,7 @@
+{
+  "error": {
+    "summary": "Resource Not Found",
+    "detail": "Capability 'Bogus' with mode 'Allow' could not be found.",
+    "code": "404013"
+  }
+}

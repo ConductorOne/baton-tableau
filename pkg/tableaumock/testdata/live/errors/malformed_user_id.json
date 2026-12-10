@@ -1,0 +1,7 @@
+{
+  "error": {
+    "summary": "Resource Not Found",
+    "detail": "User 'not-a-uuid' could not be found.",
+    "code": "404002"
+  }
+}

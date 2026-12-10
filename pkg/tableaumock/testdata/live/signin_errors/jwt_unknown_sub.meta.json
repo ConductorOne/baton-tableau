@@ -1,0 +1,32 @@
+{
+  "method": "POST",
+  "path": "/api/3.27/auth/signin",
+  "request_headers": {
+    "Accept": "application/json",
+    "Content-Type": "application/json"
+  },
+  "request_body": "<request body omitted: contains credentials; see findings>",
+  "status": 401,
+  "response_headers": {
+    "Date": "Thu, 10 Dec 2026 15:10:08 GMT",
+    "Content-Type": "application/json",
+    "Transfer-Encoding": "chunked",
+    "Connection": "close",
+    "x-tableau": "Tableau Server",
+    "tableau_service_name": "vizportal",
+    "p3p": "CP=\"NON\"",
+    "x-ua-compatible": "IE=Edge",
+    "x-xss-protection": "1; mode=block",
+    "global-session-header": "<redacted>",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "strict-transport-security": "max-age=31536000; includeSubDomains",
+    "tableau_error_code": "0x3FB56583",
+    "x-content-type-options": "nosniff",
+    "tableau_error_source": "Client",
+    "tableau_status_code": "7",
+    "Server": "sfdcedge",
+    "X-SFDC-Request-Id": "3e652cd4fb9cc7ddc5e69c184ebfb9fe",
+    "X-Request-Id": "3e652cd4fb9cc7ddc5e69c184ebfb9fe"
+  },
+  "body_bytes": 103
+}

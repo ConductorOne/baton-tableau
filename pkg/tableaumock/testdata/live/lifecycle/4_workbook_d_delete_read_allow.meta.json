@@ -1,0 +1,26 @@
+{
+  "method": "DELETE",
+  "path": "sites/ba4666cd-d254-5d24-ac08-3030b6d9a193/workbooks/f3f5a532-2e19-5c85-8a2a-6551065b71d2/permissions/users/bf7730af-b6db-5f95-abe9-ee5fddb27426/Read/Allow",
+  "request_headers": {
+    "Accept": "application/json"
+  },
+  "request_body": null,
+  "status": 204,
+  "response_headers": {
+    "Date": "Thu, 10 Dec 2026 15:09:57 GMT",
+    "Connection": "close",
+    "x-xss-protection": "1; mode=block",
+    "p3p": "CP=\"NON\"",
+    "global-session-header": "<redacted>",
+    "strict-transport-security": "max-age=31536000; includeSubDomains",
+    "x-content-type-options": "nosniff",
+    "x-tableau": "Tableau Server",
+    "x-ua-compatible": "IE=Edge",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "Server": "sfdcedge",
+    "X-SFDC-Request-Id": "69f5f58af38a63e83063f07317c6685a",
+    "X-Request-Id": "69f5f58af38a63e83063f07317c6685a",
+    "X-SFDC-Edge-Cache": "none"
+  },
+  "body_bytes": 0
+}

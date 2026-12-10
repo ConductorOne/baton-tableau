@@ -1,0 +1,12 @@
+{
+  "credentials": {
+    "site": {
+      "contentUrl": "examplesite",
+      "id": "ba4666cd-d254-5d24-ac08-3030b6d9a193"
+    },
+    "user": {
+      "id": "e4c15d24-b9c5-5a3c-9735-e9f838d49c6f"
+    },
+    "token": "<TOKEN>"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "error": {
+    "summary": "Resource Conflict",
+    "detail": "The user 'bf7730af-b6db-5f95-abe9-ee5fddb27426' is already a member of the group '9c9ce55c-50ef-592d-80f8-d3adfd37cdaa'",
+    "code": "409011"
+  }
+}

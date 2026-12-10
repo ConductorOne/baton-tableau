@@ -1,0 +1,7 @@
+{
+  "error": {
+    "summary": "Bad Request",
+    "detail": "The request contains two or more different types of credentials. Please provide only one type of credential. Valid credential type can be either personalAccessToken with clientId, jsonWebToken or username and password. (0x5CE10192 : The request contains two or more different types of credentials)",
+    "code": "400000"
+  }
+}

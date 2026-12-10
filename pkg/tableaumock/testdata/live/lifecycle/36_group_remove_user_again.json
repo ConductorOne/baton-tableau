@@ -1,0 +1,7 @@
+{
+  "error": {
+    "summary": "Bad Request",
+    "detail": "The All Users group cannot be modified. (0x5CE10192)",
+    "code": "403040"
+  }
+}

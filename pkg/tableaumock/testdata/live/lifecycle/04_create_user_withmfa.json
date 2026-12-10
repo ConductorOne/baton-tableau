@@ -1,0 +1,10 @@
+{
+  "user": {
+    "authSetting": "TableauIDWithMFA",
+    "email": "user10@example.com",
+    "externalAuthUserId": "extauth-4",
+    "id": "3bd5a5e7-2f9b-56cd-b2ef-f7d70141d387",
+    "name": "user10@example.com",
+    "siteRole": "Unlicensed"
+  }
+}

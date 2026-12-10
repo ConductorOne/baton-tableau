@@ -1,0 +1,7 @@
+{
+  "error": {
+    "summary": "Bad Request",
+    "detail": "The filter query contains a key which is not recognized for this api version. (0xB4EAB088 : Unknown filter key \"bogus\" in query)",
+    "code": "400065"
+  }
+}

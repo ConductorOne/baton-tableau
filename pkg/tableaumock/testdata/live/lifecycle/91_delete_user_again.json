@@ -1,0 +1,7 @@
+{
+  "error": {
+    "summary": "Resource Not Found",
+    "detail": "User 'bf7730af-b6db-5f95-abe9-ee5fddb27426' could not be found.",
+    "code": "404002"
+  }
+}

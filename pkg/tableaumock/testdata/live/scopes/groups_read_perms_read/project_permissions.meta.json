@@ -1,0 +1,29 @@
+{
+  "method": "GET",
+  "path": "sites/ba4666cd-d254-5d24-ac08-3030b6d9a193/projects/c258d03c-3b91-56ff-b367-b02d4f322df9/permissions",
+  "request_headers": {
+    "Accept": "application/json"
+  },
+  "request_body": null,
+  "status": 200,
+  "response_headers": {
+    "Date": "Thu, 10 Dec 2026 15:10:21 GMT",
+    "Content-Type": "application/json;charset=utf-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "close",
+    "x-xss-protection": "1; mode=block",
+    "global-session-header": "<redacted>",
+    "strict-transport-security": "max-age=31536000; includeSubDomains",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-tableau": "Tableau Server",
+    "vary": "Accept-Encoding",
+    "p3p": "CP=\"NON\"",
+    "x-ua-compatible": "IE=Edge",
+    "x-content-type-options": "nosniff",
+    "Server": "sfdcedge",
+    "X-SFDC-Request-Id": "6ac3ddf321d9d8af72dafe62b8696ca2",
+    "X-Request-Id": "6ac3ddf321d9d8af72dafe62b8696ca2",
+    "X-SFDC-Edge-Cache": "none"
+  },
+  "body_bytes": 319
+}
