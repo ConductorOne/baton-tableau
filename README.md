@@ -24,6 +24,17 @@ baton resources
 
 ```
 docker run --rm -v $(pwd):/out -e BATON_ACCESS_TOKEN_NAME=your-token-name -e BATON_ACCESS_TOKEN_SECRET=your-token-secret -e BATON_SERVER_PATH=us-east-1.online.tableau.com -e BATON_SITE_ID=your-site-id public.ecr.aws/conductorone/baton-tableau:latest -f "/out/sync.c1z"
+```
+
+To authenticate with a connected app instead, set `BATON_AUTH_METHOD=connected-app-group` and the connected app variables:
+
+```
+docker run --rm -v $(pwd):/out -e BATON_AUTH_METHOD=connected-app-group -e BATON_CONNECTED_APP_CLIENT_ID=your-client-id -e BATON_CONNECTED_APP_SECRET_ID=your-secret-id -e BATON_CONNECTED_APP_SECRET_VALUE=your-secret-value -e BATON_CONNECTED_APP_USERNAME=user@example.com -e BATON_SERVER_PATH=us-east-1.online.tableau.com -e BATON_SITE_ID=your-site-id public.ecr.aws/conductorone/baton-tableau:latest -f "/out/sync.c1z"
+```
+
+Inspect the result:
+
+```
 docker run --rm -v $(pwd):/out ghcr.io/conductorone/baton:latest -f "/out/sync.c1z" resources
 ```
 
@@ -187,8 +198,13 @@ Flags:
       --access-token-name string     required: Access token name used to connect to the Tableau API ($BATON_ACCESS_TOKEN_NAME)
       --access-token-secret string   required: Access token secret used to connect to the Tableau API ($BATON_ACCESS_TOKEN_SECRET)
       --api-version string           API version of your Tableau Server or Tableau Cloud instance ($BATON_API_VERSION) (default "3.27")
+      --auth-method string                               ($BATON_AUTH_METHOD)
       --client-id string             The client ID used to authenticate with ConductorOne ($BATON_CLIENT_ID)
       --client-secret string         The client secret used to authenticate with ConductorOne ($BATON_CLIENT_SECRET)
+      --connected-app-client-id string                   required: Client ID of a Tableau connected app configured for direct trust ($BATON_CONNECTED_APP_CLIENT_ID)
+      --connected-app-secret-id string                   required: Secret ID of the Tableau connected app ($BATON_CONNECTED_APP_SECRET_ID)
+      --connected-app-secret-value string                required: Secret value of the Tableau connected app ($BATON_CONNECTED_APP_SECRET_VALUE)
+      --connected-app-username string                    required: Email address of the Tableau user the connector acts as. Needs the same site administrator rights as a personal access token owner ($BATON_CONNECTED_APP_USERNAME)
   -f, --file string                  The path to the c1z file to sync with ($BATON_FILE) (default "sync.c1z")
   -h, --help                         help for baton-tableau
       --log-format string            The output format for logs: json, console ($BATON_LOG_FORMAT) (default "json")
@@ -201,3 +217,5 @@ Flags:
 
 Use "baton-tableau [command] --help" for more information about a command.
 ```
+
+Set `--auth-method` to `personal-access-token-group` (default) or `connected-app-group`. Each method requires only its own credential flags.
