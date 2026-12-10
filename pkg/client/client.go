@@ -211,7 +211,10 @@ func Login(ctx context.Context, httpClient *http.Client, baseUrl string, cfg Con
 		defer resp.Body.Close()
 	}
 	if err != nil {
-		return nil, fmt.Errorf("login failed: %w", err)
+		if errors.Is(err, context.Canceled) || errors.Is(err, context.DeadlineExceeded) {
+			return nil, fmt.Errorf("login failed: %w", err)
+		}
+		return nil, status.Errorf(codes.Unavailable, "login failed: %v", err)
 	}
 
 	if resp.StatusCode != http.StatusOK {

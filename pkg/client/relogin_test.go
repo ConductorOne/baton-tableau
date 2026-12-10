@@ -347,3 +347,53 @@ func TestLogin_MapsHTTPStatusToCode(t *testing.T) {
 		require.Equal(t, want, status.Code(err), "HTTP %d", httpStatus)
 	}
 }
+
+func TestDoRequest_SigninTransportFailureIsUnavailable(t *testing.T) {
+	t.Parallel()
+
+	var signins atomic.Int32
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if strings.HasSuffix(r.URL.Path, "/auth/signin") {
+			signins.Add(1)
+			conn, _, err := w.(http.Hijacker).Hijack()
+			if err == nil {
+				_ = conn.Close()
+			}
+			return
+		}
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusUnauthorized)
+		_, _ = w.Write([]byte(sessionLossBody))
+	}))
+	t.Cleanup(srv.Close)
+
+	c := newTestClient(t, srv)
+	c.login = func(ctx context.Context) (*Credentials, error) {
+		return Login(ctx, srv.Client(), srv.URL, Config{
+			SiteID:              testSiteId,
+			PersonalAccessToken: &PersonalAccessToken{Name: "n", Secret: "s"},
+		})
+	}
+
+	_, _, err := c.GetSite(context.Background())
+	require.Error(t, err)
+	require.Equal(t, codes.Unavailable, status.Code(err))
+	require.EqualValues(t, 1, signins.Load())
+}
+
+func TestLogin_ContextErrorsKeepNoCode(t *testing.T) {
+	t.Parallel()
+
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {}))
+	t.Cleanup(srv.Close)
+
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+
+	_, err := Login(ctx, srv.Client(), srv.URL, Config{
+		SiteID:              testSiteId,
+		PersonalAccessToken: &PersonalAccessToken{Name: "n", Secret: "s"},
+	})
+	require.ErrorIs(t, err, context.Canceled)
+	require.NotEqual(t, codes.Unavailable, status.Code(err))
+}
