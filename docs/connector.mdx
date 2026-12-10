@@ -294,7 +294,7 @@ Create two Kubernetes manifest files for your Tableau connector deployment.
 Choose one authentication method: a personal access token or a connected app. Set `BATON_AUTH_METHOD` to select it. The default is `personal-access-token-group`. The connector validates only the settings of the selected method.
 
 <Note>
-A personal access token expires after 15 consecutive days without use, and after one year when used more often. A connected app secret does not expire until you delete it. For a long-running self-hosted connector, a connected app avoids token expiry. Complete the connected app setup in the credential instructions above first.
+A personal access token can expire. The expiry depends on your site configuration and on how often the token is used. A connected app secret does not expire until you delete it. For a long-running self-hosted connector, a connected app avoids token expiry. Complete the connected app setup in the credential instructions above first.
 </Note>
 
 #### Secrets configuration
