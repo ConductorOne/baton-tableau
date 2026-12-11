@@ -2,7 +2,7 @@
 
 `baton-tableau` is a connector for Tableau built using the [Baton SDK](https://github.com/conductorone/baton-sdk).
 
-Check out [Baton](https://github.com/conductorone/baton) to learn more about the project in general.
+Check out [Baton](https://github.com/conductorone/baton-sdk) to learn more about the project in general.
 
 # Prerequisites
 
@@ -32,16 +32,10 @@ To authenticate with a connected app instead, set `BATON_AUTH_METHOD=connected-a
 docker run --rm -v $(pwd):/out -e BATON_AUTH_METHOD=connected-app-group -e BATON_CONNECTED_APP_CLIENT_ID=your-client-id -e BATON_CONNECTED_APP_SECRET_ID=your-secret-id -e BATON_CONNECTED_APP_SECRET_VALUE=your-secret-value -e BATON_CONNECTED_APP_USERNAME=user@example.com -e BATON_SERVER_PATH=us-east-1.online.tableau.com -e BATON_SITE_ID=your-site-id public.ecr.aws/conductorone/baton-tableau:latest -f "/out/sync.c1z"
 ```
 
-Inspect the result:
-
-```
-docker run --rm -v $(pwd):/out ghcr.io/conductorone/baton:latest -f "/out/sync.c1z" resources
-```
-
 ## source
 
 ```
-go install github.com/conductorone/baton/cmd/baton@main
+git clone --depth 1 https://github.com/ConductorOne/baton-sdk && (cd baton-sdk && go install ./cmd/baton)
 go install github.com/conductorone/baton-tableau/cmd/baton-tableau@main
 
 baton-tableau --access-token-name your-token-name --access-token-secret your-token-secret --server-path us-east-1.online.tableau.com --site-id your-site-id
