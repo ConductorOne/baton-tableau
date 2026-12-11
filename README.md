@@ -32,11 +32,6 @@ To authenticate with a connected app instead, set `BATON_AUTH_METHOD=connected-a
 docker run --rm -v $(pwd):/out -e BATON_AUTH_METHOD=connected-app-group -e BATON_CONNECTED_APP_CLIENT_ID=your-client-id -e BATON_CONNECTED_APP_SECRET_ID=your-secret-id -e BATON_CONNECTED_APP_SECRET_VALUE=your-secret-value -e BATON_CONNECTED_APP_USERNAME=user@example.com -e BATON_SERVER_PATH=us-east-1.online.tableau.com -e BATON_SITE_ID=your-site-id public.ecr.aws/conductorone/baton-tableau:latest -f "/out/sync.c1z"
 ```
 
-Inspect the result:
-
-```
-```
-
 ## source
 
 ```
