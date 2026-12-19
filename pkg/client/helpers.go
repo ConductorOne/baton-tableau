@@ -147,22 +147,28 @@ func (c *Client) buildSiteURL(segments ...string) (*url.URL, error) {
 	return buildURL(c.baseUrl, parts...)
 }
 
-// extractTableauError reads the Tableau API error detail from the response body.
-// Returns a human-readable string or empty if the body cannot be parsed.
-func extractTableauError(resp *http.Response) string {
+// parseTableauError reads the Tableau API error from the response body.
+// Returns nil if the body cannot be parsed.
+func parseTableauError(resp *http.Response) *tableauError {
 	if resp == nil || resp.Body == nil {
-		return ""
+		return nil
 	}
 
 	bodyBytes, err := io.ReadAll(io.LimitReader(resp.Body, 4096))
 	if err != nil || len(bodyBytes) == 0 {
-		return ""
+		return nil
 	}
 
 	var tableauErr tableauErrorResponse
-	if json.Unmarshal(bodyBytes, &tableauErr) != nil || tableauErr.Error == nil {
-		return ""
+	if json.Unmarshal(bodyBytes, &tableauErr) != nil {
+		return nil
 	}
 
-	return tableauErr.Error.String()
+	return tableauErr.Error
+}
+
+// extractTableauError reads the Tableau API error detail from the response body.
+// Returns a human-readable string or empty if the body cannot be parsed.
+func extractTableauError(resp *http.Response) string {
+	return parseTableauError(resp).String()
 }
