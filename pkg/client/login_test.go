@@ -3,6 +3,7 @@ package client
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"io"
 	"net/http"
 	"net/http/httptest"
@@ -10,6 +11,8 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/require"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 )
 
 const signinResponse = `{"credentials":{"token":"session-token","site":{"id":"site-id","contentUrl":"thg_plc"}}}`
@@ -128,4 +131,50 @@ func TestLogin_SurfacesTableauError(t *testing.T) {
 	_, err := Login(context.Background(), server.Client(), server.URL, cfg)
 	require.ErrorContains(t, err, "401")
 	require.ErrorContains(t, err, "personal access token you provided is invalid")
+}
+
+func TestLogin_Unauthorized_ReturnsUnauthenticated(t *testing.T) {
+	t.Parallel()
+
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusUnauthorized)
+		_, _ = w.Write([]byte(`{"error":{"summary":"Signin Error","detail":"The personal access token you provided is invalid.","code":"401001"}}`))
+	}))
+	defer server.Close()
+
+	cfg := Config{
+		SiteID:              "site",
+		BaseURLOverride:     server.URL,
+		PersonalAccessToken: &PersonalAccessToken{Name: "n", Secret: "bad"},
+	}
+
+	_, err := Login(context.Background(), server.Client(), server.URL, cfg)
+	require.Error(t, err)
+
+	wrapped := fmt.Errorf("failed to get connector: %w", fmt.Errorf("failed to authenticate: %w", err))
+	st, ok := status.FromError(wrapped)
+	require.True(t, ok)
+	require.Equal(t, codes.Unauthenticated, st.Code())
+	require.Contains(t, st.Message(), "login failed (HTTP 401)")
+	require.Contains(t, st.Message(), "The personal access token you provided is invalid.")
+}
+
+func TestLogin_ServerError_KeepsPlainError(t *testing.T) {
+	t.Parallel()
+
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.WriteHeader(http.StatusInternalServerError)
+	}))
+	defer server.Close()
+
+	cfg := Config{
+		SiteID:              "site",
+		BaseURLOverride:     server.URL,
+		PersonalAccessToken: &PersonalAccessToken{Name: "n", Secret: "s"},
+	}
+
+	_, err := Login(context.Background(), server.Client(), server.URL, cfg)
+	require.Error(t, err)
+	require.Equal(t, codes.Unknown, status.Code(err))
 }

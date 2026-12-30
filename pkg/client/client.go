@@ -211,6 +211,16 @@ func Login(ctx context.Context, httpClient *http.Client, baseUrl string, cfg Con
 
 	if resp.StatusCode != http.StatusOK {
 		detail := extractTableauError(resp)
+		if resp.StatusCode == http.StatusUnauthorized {
+			// Surface bad or expired credentials as Unauthenticated so callers
+			// can tell them apart from unknown failures. Callers wrapping with %w
+			// keep the code reachable via status.FromError.
+			msg := "login failed (HTTP 401)"
+			if detail != "" {
+				msg = fmt.Sprintf("login failed (HTTP 401): %s", detail)
+			}
+			return nil, status.Error(codes.Unauthenticated, msg)
+		}
 		if detail != "" {
 			return nil, fmt.Errorf("login failed (HTTP %d): %s", resp.StatusCode, detail)
 		}
