@@ -63,6 +63,7 @@ package client
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"net/http"
 	"net/url"
@@ -85,7 +86,8 @@ import (
 // Client is an HTTP client for the Tableau REST API.
 type Client struct {
 	httpClient *uhttp.BaseHttpClient
-	authToken  string
+	session    *session
+	login      loginFunc
 	siteId     string
 	baseUrl    string
 	// userID is the user the access token signed in as.
@@ -156,9 +158,12 @@ func New(ctx context.Context, cfg Config) (*Client, error) {
 	}
 
 	return &Client{
-		httpClient:       baseHttpClient,
-		baseUrl:          baseURL,
-		authToken:        credentials.Token,
+		httpClient: baseHttpClient,
+		baseUrl:    baseURL,
+		session:    newSession(credentials.Token),
+		login: func(ctx context.Context) (*Credentials, error) {
+			return Login(ctx, httpClient, baseURL, cfg)
+		},
 		siteId:           credentials.Site.ID,
 		userID:           credentials.User.ID,
 		usesConnectedApp: cfg.ConnectedApp != nil,
@@ -206,15 +211,19 @@ func Login(ctx context.Context, httpClient *http.Client, baseUrl string, cfg Con
 		defer resp.Body.Close()
 	}
 	if err != nil {
-		return nil, fmt.Errorf("login failed: %w", err)
+		if errors.Is(err, context.Canceled) || errors.Is(err, context.DeadlineExceeded) {
+			return nil, fmt.Errorf("login failed: %w", err)
+		}
+		return nil, status.Errorf(codes.Unavailable, "login failed: %v", err)
 	}
 
 	if resp.StatusCode != http.StatusOK {
+		code := uhttp.GrpcCodeFromHTTPStatus(resp.StatusCode)
 		detail := extractTableauError(resp)
 		if detail != "" {
-			return nil, fmt.Errorf("login failed (HTTP %d): %s", resp.StatusCode, detail)
+			return nil, status.Errorf(code, "login failed (HTTP %d): %s", resp.StatusCode, detail)
 		}
-		return nil, fmt.Errorf("login failed with HTTP status %d", resp.StatusCode)
+		return nil, status.Errorf(code, "login failed with HTTP status %d", resp.StatusCode)
 	}
 
 	var res credentialsResponse
@@ -849,12 +858,48 @@ func IsNotFoundError(err error) bool {
 }
 
 // doRequest executes an HTTP request against the Tableau API. Extra request
-// options are applied after the defaults.
+// options are applied after the defaults. When Tableau reports that the session
+// is gone, it signs in again once and retries the request once.
 func (c *Client) doRequest(ctx context.Context, method string, url *url.URL, res, body any, extraOpts ...uhttp.RequestOption) (annotations.Annotations, error) {
+	token, generation := c.session.snapshot()
+
+	req, err := c.newRequest(ctx, method, url, token, body, extraOpts)
+	if err != nil {
+		return nil, err
+	}
+	rewindable := req.Body == nil || req.GetBody != nil
+
+	annos, tableauErr, err := c.send(req, res)
+	if err == nil {
+		return annos, nil
+	}
+	if !rewindable || !isSessionLoss(tableauErr, err) {
+		return annos, describeError(method, tableauErr, err)
+	}
+
+	renewed, loginErr := c.session.renew(ctx, generation, c.login)
+	if loginErr != nil {
+		return annos, signInFailure(loginErr)
+	}
+	if renewed {
+		ctxzap.Extract(ctx).Info("tableau session expired; signed in again")
+	}
+
+	token, _ = c.session.snapshot()
+	req, err = c.newRequest(ctx, method, url, token, body, extraOpts)
+	if err != nil {
+		return annos, err
+	}
+
+	annos, tableauErr, err = c.send(req, res)
+	return annos, describeError(method, tableauErr, err)
+}
+
+func (c *Client) newRequest(ctx context.Context, method string, url *url.URL, token string, body any, extraOpts []uhttp.RequestOption) (*http.Request, error) {
 	reqOpts := []uhttp.RequestOption{
 		uhttp.WithAcceptJSONHeader(),
 		uhttp.WithContentTypeJSONHeader(),
-		uhttp.WithHeader("X-Tableau-Auth", c.authToken),
+		uhttp.WithHeader("X-Tableau-Auth", token),
 	}
 	if body != nil {
 		reqOpts = append(reqOpts, uhttp.WithJSONBody(body))
@@ -865,7 +910,10 @@ func (c *Client) doRequest(ctx context.Context, method string, url *url.URL, res
 	if err != nil {
 		return nil, fmt.Errorf("failed to create request: %w", err)
 	}
+	return req, nil
+}
 
+func (c *Client) send(req *http.Request, res any) (annotations.Annotations, *tableauError, error) {
 	var rlData v2.RateLimitDescription
 	doOpts := []uhttp.DoOption{
 		uhttp.WithRatelimitData(&rlData),
@@ -879,14 +927,33 @@ func (c *Client) doRequest(ctx context.Context, method string, url *url.URL, res
 	if resp != nil {
 		defer resp.Body.Close()
 	}
-	if err != nil {
-		if resp != nil {
-			if detail := extractTableauError(resp); detail != "" {
-				return annos, fmt.Errorf("%s request failed (%s): %w", method, detail, err)
-			}
-		}
-		return annos, fmt.Errorf("%s request failed: %w", method, err)
+	if err == nil {
+		return annos, nil, nil
 	}
 
-	return annos, nil
+	return annos, parseTableauError(resp), err
+}
+
+func isSessionLoss(tableauErr *tableauError, err error) bool {
+	return status.Code(err) == codes.Unauthenticated && tableauErr != nil && isSessionLossCode(tableauErr.Code)
+}
+
+func describeError(method string, tableauErr *tableauError, err error) error {
+	if err == nil {
+		return nil
+	}
+	if detail := tableauErr.String(); detail != "" {
+		return fmt.Errorf("%s request failed (%s): %w", method, detail, err)
+	}
+	return fmt.Errorf("%s request failed: %w", method, err)
+}
+
+func signInFailure(err error) error {
+	if errors.Is(err, context.Canceled) || errors.Is(err, context.DeadlineExceeded) {
+		return fmt.Errorf("tableau session expired and sign-in failed: %w", err)
+	}
+	if code := status.Code(err); code != codes.Unknown && code != codes.OK {
+		return fmt.Errorf("tableau session expired and sign-in failed: %w", err)
+	}
+	return status.Errorf(codes.Unauthenticated, "tableau session expired and sign-in failed: %v", err)
 }

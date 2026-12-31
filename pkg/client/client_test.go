@@ -24,7 +24,7 @@ func newTestClient(t *testing.T, srv *httptest.Server) *Client {
 	return &Client{
 		httpClient: base,
 		baseUrl:    srv.URL,
-		authToken:  "test-token",
+		session:    newSession("test-token"),
 		siteId:     testSiteId,
 	}
 }
